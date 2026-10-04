@@ -95,6 +95,8 @@ Route::middleware(['auth', \App\Http\Middleware\PreventBackHistory::class])->gro
 
     Route::get('/dashboard', [\App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('dashboard');
     Route::get('/dashboard/export-pdf', [\App\Http\Controllers\Admin\DashboardController::class, 'exportPdf'])->name('dashboard.export-pdf');
+    Route::get('/laporan-santri/md', [\App\Http\Controllers\Admin\ReportController::class, 'downloadMd'])->name('laporan.md');
+    Route::get('/laporan-santri/pdf', [\App\Http\Controllers\Admin\ReportController::class, 'downloadPdf'])->name('laporan.pdf');
     Route::get('/kehadiran', [\App\Http\Controllers\Admin\KehadiranController::class, 'index'])->name('kehadiran');
     Route::get('/aktivitas', [\App\Http\Controllers\Admin\AktivitasController::class, 'index'])->name('aktivitas');
     

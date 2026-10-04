@@ -68,6 +68,14 @@ class MusyrifController extends Controller
             ->whereDate('tanggal', now()->toDateString())
             ->get()
             ->keyBy('santri_id');
+            
+        // Perizinan hari ini
+        $perizinanHariIni = \App\Models\Perizinan::whereIn('santri_id', $santriIds)
+            ->where('status', 'disetujui')
+            ->whereDate('tanggal_mulai', '<=', now()->toDateString())
+            ->whereDate('tanggal_selesai', '>=', now()->toDateString())
+            ->get()
+            ->keyBy('santri_id');
 
         $isAbsensiLengkap = $santris->count() > 0 && count($kehadiranHariIni) >= $santris->count();
         $rekapAbsensi = $isAbsensiLengkap ? $kehadiranHariIni->countBy('status') : collect();
@@ -75,7 +83,7 @@ class MusyrifController extends Controller
         return view('musyrif.dashboard', compact(
             'halaqohs', 'totalSantri', 'totalHafiz', 'rataJuz', 'setoranHariIni', 
             'recentSetoran', 'santris', 'santriSakitHariIni', 'chartLabels', 'chartData', 'kehadiranHariIni',
-            'isAbsensiLengkap', 'rekapAbsensi'
+            'isAbsensiLengkap', 'rekapAbsensi', 'perizinanHariIni'
         ));
     }
 
@@ -174,7 +182,24 @@ class MusyrifController extends Controller
         $tanggal = now()->toDateString();
         $petugasId = \Illuminate\Support\Facades\Auth::id();
 
+        // Get all santri IDs from request
+        $santriIds = collect($request->kehadiran)->pluck('santri_id');
+        
+        // Fetch active perizinan
+        $perizinanHariIni = \App\Models\Perizinan::whereIn('santri_id', $santriIds)
+            ->where('status', 'disetujui')
+            ->whereDate('tanggal_mulai', '<=', $tanggal)
+            ->whereDate('tanggal_selesai', '>=', $tanggal)
+            ->get()
+            ->keyBy('santri_id');
+
         foreach ($request->kehadiran as $index => $data) {
+            // Jangan timpa status jika santri sedang izin/sakit resmi
+            if (isset($perizinanHariIni[$data['santri_id']])) {
+                $izin = $perizinanHariIni[$data['santri_id']];
+                $data['status'] = $izin->jenis === 'sakit' ? 'sakit' : 'izin';
+            }
+
             \App\Models\Kehadiran::updateOrCreate(
                 ['santri_id' => $data['santri_id'], 'tanggal' => $tanggal],
                 [

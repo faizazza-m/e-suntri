@@ -16,9 +16,18 @@
             <p class="text-sm text-on-surface-variant">Assalamu'alaikum, {{ explode(' ', auth()->user()->name)[0] }}. Mari pantau perkembangan pesantren hari ini.</p>
         </div>
     </div>
-    <div class="bg-white/60 backdrop-blur-md px-5 py-2.5 rounded-xl border border-outline-variant/30 text-right shadow-sm">
-        <div class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">{{ now()->locale('id')->isoFormat('dddd') }}</div>
-        <div class="text-sm font-bold text-primary">{{ now()->locale('id')->isoFormat('D MMMM YYYY') }}</div>
+    <div class="flex items-center gap-4 bg-white/60 backdrop-blur-md px-5 py-2.5 rounded-xl border border-outline-variant/30 text-right shadow-sm">
+        <a href="{{ route('laporan.pdf') }}" class="flex items-center gap-2 bg-error text-white px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-error/90 transition-colors shadow-sm" title="Download Raport PDF">
+            <span class="material-symbols-outlined text-[16px]">picture_as_pdf</span> PDF
+        </a>
+        <a href="{{ route('laporan.md') }}" class="flex items-center gap-2 bg-primary text-white px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-primary/90 transition-colors shadow-sm" title="Download Markdown">
+            <span class="material-symbols-outlined text-[16px]">description</span> MD
+        </a>
+        <div class="border-l border-outline-variant/40 h-8 ml-2 mr-2"></div>
+        <div>
+            <div class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">{{ now()->locale('id')->isoFormat('dddd') }}</div>
+            <div class="text-sm font-bold text-primary">{{ now()->locale('id')->isoFormat('D MMMM YYYY') }}</div>
+        </div>
     </div>
 </div>
 
