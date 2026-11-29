@@ -28,7 +28,7 @@ class UserController extends Controller
             'name'     => 'required|string|max:150',
             'email'    => 'required|string|email|max:150|unique:users',
             'password' => 'required|string|min:6',
-            'role_id'  => 'required|in:1,2,5,6', // 1: Admin, 2: Musyrif, 5: Ustadz, 6: Mudir
+            'role_id'  => 'required|in:1,2,5,6,7', // 1: Admin, 2: Musyrif, 5: Ustadz, 6: Mudir, 7: Bendahara
             'phone'    => 'nullable|string|max:20',
         ]);
 
@@ -41,7 +41,7 @@ class UserController extends Controller
             'is_active' => 1,
         ]);
 
-        return redirect()->route('pengguna')->with('success', 'Staff/Pengurus berhasil ditambahkan.');
+        return redirect()->route('admin.pengguna')->with('success', 'Staff/Pengurus berhasil ditambahkan.');
     }
 
     public function update(Request $request, $id)
@@ -52,7 +52,7 @@ class UserController extends Controller
             'name'     => 'required|string|max:150',
             'email'    => 'required|string|email|max:150|unique:users,email,' . $id,
             'password' => 'nullable|string|min:6',
-            'role_id'  => 'required|in:1,2,5,6',
+            'role_id'  => 'required|in:1,2,5,6,7',
             'phone'    => 'nullable|string|max:20',
         ]);
 
@@ -67,7 +67,7 @@ class UserController extends Controller
 
         $user->save();
 
-        return redirect()->route('pengguna')->with('success', 'Data staff berhasil diperbarui!');
+        return redirect()->route('admin.pengguna')->with('success', 'Data staff berhasil diperbarui!');
     }
 
     public function destroy($id)
@@ -76,11 +76,11 @@ class UserController extends Controller
         
         // Mencegah admin menghapus dirinya sendiri
         if ($user->id == auth()->id()) {
-            return redirect()->route('pengguna')->with('error', 'Anda tidak dapat menghapus akun Anda sendiri!');
+            return redirect()->route('admin.pengguna')->with('error', 'Anda tidak dapat menghapus akun Anda sendiri!');
         }
 
         $user->delete();
 
-        return redirect()->route('pengguna')->with('success', 'Data staff berhasil dihapus!');
+        return redirect()->route('admin.pengguna')->with('success', 'Data staff berhasil dihapus!');
     }
 }

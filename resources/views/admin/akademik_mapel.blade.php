@@ -64,7 +64,7 @@
                                 <button onclick="editMapel({{ $mapel->id }}, '{{ addslashes($mapel->nama) }}', '{{ addslashes($mapel->kode) }}', '{{ $mapel->guru_id }}')" class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center text-secondary transition-colors" title="Edit Mapel">
                                     <span class="material-symbols-outlined text-sm">edit</span>
                                 </button>
-                                <form action="{{ route('akademik.mapel.destroy', $mapel->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus mapel ini? Semua data terkait (termasuk nilai) mungkin akan terhapus.');">
+                                <form action="{{ route('admin.akademik.mapel.destroy', $mapel->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus mapel ini? Semua data terkait (termasuk nilai) mungkin akan terhapus.');">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="w-8 h-8 rounded-full hover:bg-error/10 flex items-center justify-center text-error transition-colors" title="Hapus Mapel">
@@ -102,7 +102,7 @@
                 <span class="material-symbols-outlined">close</span>
             </button>
         </div>
-        <form method="POST" action="{{ route('akademik.mapel.store') }}" class="p-8 space-y-5">
+        <form method="POST" action="{{ route('admin.akademik.mapel.store') }}" class="p-8 space-y-5">
             @csrf
             <div>
                 <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Nama Pelajaran</label>

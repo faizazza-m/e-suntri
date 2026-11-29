@@ -131,7 +131,7 @@
                 <span class="material-symbols-outlined">close</span>
             </button>
         </div>
-        <form method="POST" action="{{ route('kesehatan.store') }}" class="p-8 space-y-4 max-h-[75vh] overflow-y-auto">
+        <form method="POST" action="{{ route('admin.kesehatan.store') }}" class="p-8 space-y-4 max-h-[75vh] overflow-y-auto">
             @csrf
             
             <div>

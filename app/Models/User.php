@@ -21,6 +21,7 @@ class User extends Authenticatable
         'phone',
         'role_id',
         'foto',
+        'is_active',
         'remember_token',
     ];
 

@@ -88,8 +88,8 @@ class DashboardController extends Controller
             ->each(function ($s) use (&$activities) {
                 if (!$s->santri) return;
                 $jenisMap = ['hafalan_baru' => 'Ziyadah', 'murajaah' => 'Muraja\'ah', 'tasmi' => 'Tasmi\''];
-                $jenisLabel = $jenisMap[$s->jenis] ?? ucfirst($s->jenis);
-                $surahText  = $s->surah ? " — {$s->surah}" : '';
+                $jenisLabel = e($jenisMap[$s->jenis] ?? ucfirst($s->jenis));
+                $surahText  = $s->surah ? ' — ' . e($s->surah) : '';
                 $activities->push([
                     'dot'       => 'bg-primary',
                     'html'      => '<strong>' . e($s->santri->nama) . '</strong> menyelesaikan setoran <strong>' . $jenisLabel . '</strong>' . $surahText,
@@ -103,7 +103,7 @@ class DashboardController extends Controller
         Perizinan::with('santri')->where('created_at', '>=', now()->subDay())->orderByDesc('created_at')->take(2)->get()
             ->each(function ($p) use (&$activities) {
                 if (!$p->santri) return;
-                $jenisLabel = $this->jenisPerizinan[$p->jenis] ?? ucfirst($p->jenis);
+                $jenisLabel = e($this->jenisPerizinan[$p->jenis] ?? ucfirst($p->jenis));
                 $activities->push([
                     'dot'       => 'bg-orange-500',
                     'html'      => '<strong>' . e($p->santri->nama) . '</strong> mengajukan izin ' . $jenisLabel . '.',

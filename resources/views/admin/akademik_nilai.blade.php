@@ -72,7 +72,7 @@
                         </td>
                         <td class="px-5 py-3 text-right">
                             <div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                                <form action="{{ route('akademik.nilai.destroy', $nilai->id) }}" method="POST" onsubmit="return confirm('Hapus data nilai ini?');">
+                                <form action="{{ route('admin.akademik.nilai.destroy', $nilai->id) }}" method="POST" onsubmit="return confirm('Hapus data nilai ini?');">
                                     @csrf @method('DELETE')
                                     <button type="submit" class="w-8 h-8 rounded-full hover:bg-error/10 flex items-center justify-center text-error transition-colors" title="Hapus">
                                         <span class="material-symbols-outlined text-sm">delete</span>
@@ -104,7 +104,7 @@
                 <span class="material-symbols-outlined">close</span>
             </button>
         </div>
-        <form method="POST" action="{{ route('akademik.nilai.store') }}" class="p-8 space-y-4">
+        <form method="POST" action="{{ route('admin.akademik.nilai.store') }}" class="p-8 space-y-4">
             @csrf
             <div>
                 <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Santri</label>

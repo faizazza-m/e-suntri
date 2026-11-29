@@ -97,7 +97,7 @@ class TahfizhController extends Controller
             $hafalan->update(['juz_selesai' => $validated['juz']]);
         }
 
-        return redirect()->route('tahfizh')->with('success', 'Setoran berhasil dicatat!');
+        return redirect()->route('admin.tahfizh')->with('success', 'Setoran berhasil dicatat!');
     }
 
     public function updateHafalan(Request $request, $id)
@@ -112,7 +112,7 @@ class TahfizhController extends Controller
         );
         $hafalan->update(['juz_selesai' => $validated['juz_selesai']]);
 
-        return redirect()->route('tahfizh')->with('success', 'Progress Juz berhasil diperbarui!');
+        return redirect()->route('admin.tahfizh')->with('success', 'Progress Juz berhasil diperbarui!');
     }
 
     // ==========================================
@@ -136,7 +136,7 @@ class TahfizhController extends Controller
             Santri::whereIn('id', $validated['santri_ids'])->update(['halaqoh_id' => $halaqoh->id]);
         }
 
-        return redirect()->route('tahfizh')->with('success', 'Halaqoh baru berhasil dibuat!');
+        return redirect()->route('admin.tahfizh')->with('success', 'Halaqoh baru berhasil dibuat!');
     }
 
     public function updateHalaqoh(Request $request, $id)
@@ -163,7 +163,7 @@ class TahfizhController extends Controller
             Santri::whereIn('id', $validated['santri_ids'])->update(['halaqoh_id' => $halaqoh->id]);
         }
 
-        return redirect()->route('tahfizh')->with('success', 'Data halaqoh berhasil diperbarui!');
+        return redirect()->route('admin.tahfizh')->with('success', 'Data halaqoh berhasil diperbarui!');
     }
 
     public function destroyHalaqoh($id)
@@ -175,6 +175,6 @@ class TahfizhController extends Controller
         
         $halaqoh->delete();
 
-        return redirect()->route('tahfizh')->with('success', 'Halaqoh berhasil dihapus!');
+        return redirect()->route('admin.tahfizh')->with('success', 'Halaqoh berhasil dihapus!');
     }
 }

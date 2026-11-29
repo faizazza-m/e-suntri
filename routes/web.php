@@ -64,7 +64,7 @@ Route::post('/login', function (\Illuminate\Http\Request $request) {
             return redirect()->route('bendahara.dashboard');
         }
         
-        return redirect()->route('dashboard');
+        return redirect()->route('admin.dashboard');
     }
 
     return back()->withErrors([
@@ -91,11 +91,10 @@ Route::middleware(['auth', \App\Http\Middleware\PreventBackHistory::class])->gro
     Route::put('/profile/password', [\App\Http\Controllers\ProfileController::class, 'updatePassword'])->name('profile.password.update');
 
 
-    Route::prefix('admin')->name('')->group(function () {
+    Route::middleware('role:1')->prefix('admin')->name('admin.')->group(function () {
 
     Route::get('/dashboard', [\App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('dashboard');
     Route::get('/dashboard/export-pdf', [\App\Http\Controllers\Admin\DashboardController::class, 'exportPdf'])->name('dashboard.export-pdf');
-    Route::get('/laporan-santri/md', [\App\Http\Controllers\Admin\ReportController::class, 'downloadMd'])->name('laporan.md');
     Route::get('/laporan-santri/pdf', [\App\Http\Controllers\Admin\ReportController::class, 'downloadPdf'])->name('laporan.pdf');
     Route::get('/kehadiran', [\App\Http\Controllers\Admin\KehadiranController::class, 'index'])->name('kehadiran');
     Route::get('/aktivitas', [\App\Http\Controllers\Admin\AktivitasController::class, 'index'])->name('aktivitas');
@@ -186,11 +185,11 @@ Route::middleware(['auth', \App\Http\Middleware\PreventBackHistory::class])->gro
         return view('admin.perpustakaan');
     })->name('perpustakaan');
 
-    Route::get('/ppdb', [\App\Http\Controllers\Admin\PpdbAdminController::class, 'index'])->name('admin.ppdb.index');
-    Route::post('/ppdb/batch', [\App\Http\Controllers\Admin\PpdbAdminController::class, 'storeBatch'])->name('admin.ppdb.batch.store');
-    Route::get('/ppdb/students', [\App\Http\Controllers\Admin\PpdbAdminController::class, 'students'])->name('admin.ppdb.students');
-    Route::get('/ppdb/students/{id}', [\App\Http\Controllers\Admin\PpdbAdminController::class, 'showStudent'])->name('admin.ppdb.students.show');
-    Route::post('/ppdb/students/{id}/status', [\App\Http\Controllers\Admin\PpdbAdminController::class, 'updateStudentStatus'])->name('admin.ppdb.students.status');
+    Route::get('/ppdb', [\App\Http\Controllers\Admin\PpdbAdminController::class, 'index'])->name('ppdb.index');
+    Route::post('/ppdb/batch', [\App\Http\Controllers\Admin\PpdbAdminController::class, 'storeBatch'])->name('ppdb.batch.store');
+    Route::get('/ppdb/students', [\App\Http\Controllers\Admin\PpdbAdminController::class, 'students'])->name('ppdb.students');
+    Route::get('/ppdb/students/{id}', [\App\Http\Controllers\Admin\PpdbAdminController::class, 'showStudent'])->name('ppdb.students.show');
+    Route::post('/ppdb/students/{id}/status', [\App\Http\Controllers\Admin\PpdbAdminController::class, 'updateStudentStatus'])->name('ppdb.students.status');
 
 
     Route::get('/laporan-guru', [\App\Http\Controllers\Admin\LaporanGuruController::class, 'index'])->name('laporan-guru');
@@ -199,13 +198,15 @@ Route::middleware(['auth', \App\Http\Middleware\PreventBackHistory::class])->gro
     // SPK Santri Teladan
     Route::get('/spk', [\App\Http\Controllers\Admin\SpkController::class, 'index'])->name('spk');
     Route::post('/spk/kriteria', [\App\Http\Controllers\Admin\SpkController::class, 'updateKriteria'])->name('spk.kriteria.update');
+    Route::post('/spk/kriteria/tambah', [\App\Http\Controllers\Admin\SpkController::class, 'storeKriteria'])->name('spk.kriteria.store');
+    Route::post('/spk/kriteria/{id}/hapus', [\App\Http\Controllers\Admin\SpkController::class, 'destroyKriteria'])->name('spk.kriteria.destroy');
     Route::post('/spk/penilaian', [\App\Http\Controllers\Admin\SpkController::class, 'savePenilaian'])->name('spk.penilaian.save');
 });
 
 // =============================================
 // Wali Santri Routes (Mobile Layout)
 // =============================================
-Route::middleware(['auth'])->prefix('wali')->name('wali.')->group(function () {
+Route::middleware(['auth', 'role:3'])->prefix('wali')->name('wali.')->group(function () {
 
     Route::get('/beranda', [\App\Http\Controllers\Wali\WaliController::class, 'dashboard'])->name('home');
 
@@ -224,13 +225,12 @@ Route::middleware(['auth'])->prefix('wali')->name('wali.')->group(function () {
     // Global Chat API Endpoints (accessible by any authenticated user)
     Route::get('/api/chat/messages/{user_id}', [\App\Http\Controllers\ChatController::class, 'fetchMessages'])->name('api.chat.messages');
     Route::post('/api/chat/send', [\App\Http\Controllers\ChatController::class, 'sendMessage'])->name('api.chat.send');
-
 });
 
 // =============================================
 // Guru / Ustadz Routes (Responsive Layout)
 // =============================================
-Route::middleware(['auth'])->prefix('guru')->name('guru.')->group(function () {
+Route::middleware(['auth', 'role:5'])->prefix('guru')->name('guru.')->group(function () {
     Route::get('/dashboard',  [\App\Http\Controllers\Guru\GuruController::class, 'dashboard'])->name('dashboard');
     Route::get('/nilai',      [\App\Http\Controllers\Guru\GuruController::class, 'nilai'])->name('nilai');
     Route::post('/nilai',     [\App\Http\Controllers\Guru\GuruController::class, 'storeNilai'])->name('nilai.store');
@@ -244,7 +244,7 @@ Route::middleware(['auth'])->prefix('guru')->name('guru.')->group(function () {
 // =============================================
 // Musyrif Routes (Role 2)
 // =============================================
-Route::middleware(['auth'])->prefix('musyrif')->name('musyrif.')->group(function () {
+Route::middleware(['auth', 'role:2'])->prefix('musyrif')->name('musyrif.')->group(function () {
     Route::get('/dashboard', [\App\Http\Controllers\Musyrif\MusyrifController::class, 'dashboard'])->name('dashboard');
     Route::get('/tahfizh', [\App\Http\Controllers\Musyrif\MusyrifController::class, 'tahfizh'])->name('tahfizh');
     Route::post('/tahfizh', [\App\Http\Controllers\Musyrif\MusyrifController::class, 'storeSetoran'])->name('tahfizh.store');
@@ -263,7 +263,7 @@ Route::middleware(['auth'])->prefix('musyrif')->name('musyrif.')->group(function
 // =============================================
 // Mudir Routes (Role 6 — Executive Read-Only)
 // =============================================
-Route::middleware(['auth'])->prefix('mudir')->name('mudir.')->group(function () {
+Route::middleware(['auth', 'role:6'])->prefix('mudir')->name('mudir.')->group(function () {
     Route::get('/dashboard', [\App\Http\Controllers\Mudir\MudirController::class, 'dashboard'])->name('dashboard');
     Route::get('/hafalan', [\App\Http\Controllers\Mudir\MudirController::class, 'hafalan'])->name('hafalan');
     Route::get('/kehadiran', [\App\Http\Controllers\Mudir\MudirController::class, 'kehadiran'])->name('kehadiran');
@@ -275,7 +275,7 @@ Route::middleware(['auth'])->prefix('mudir')->name('mudir.')->group(function () 
 // =============================================
 // ROLE: BENDAHARA (ID 7)
 // =============================================
-Route::middleware(['auth'])->prefix('bendahara')->name('bendahara.')->group(function () {
+Route::middleware(['auth', 'role:7'])->prefix('bendahara')->name('bendahara.')->group(function () {
     Route::get('/dashboard', [\App\Http\Controllers\Bendahara\DashboardController::class, 'index'])->name('dashboard');
     Route::get('/guru-monitoring', [\App\Http\Controllers\Bendahara\GuruMonitoringController::class, 'index'])->name('guru-monitoring');
     Route::get('/keuangan', [\App\Http\Controllers\Bendahara\KeuanganController::class, 'index'])->name('keuangan');
@@ -292,36 +292,56 @@ Route::middleware(['auth'])->prefix('bendahara')->name('bendahara.')->group(func
 // =============================================
 // Mobile API Routes (e-suntri Flutter integration)
 // =============================================
-Route::prefix('api/mobile')->group(function () {
+// Catatan auth:
+//   - Group ini memakai session guard ("web"). Klien Flutter harus menyimpan
+//     dan mengirim cookie sesi; endpoint /login sudah meng-return sesi itu.
+//   - CSRF dikecualikan untuk api/mobile/* di bootstrap/app.php karena klien
+//     mobile tidak punya cara membaca token CSRF.
+//   - Semua endpoint wajib login. Endpoint keuangan/akademik WAJIB role
+//     Bendahara/Admin/Mudir lewat middleware 'role'.
+Route::prefix('api/mobile')->middleware('web')->group(function () {
     Route::post('/login', [\App\Http\Controllers\ApiController::class, 'login']);
-    Route::get('/sync', [\App\Http\Controllers\ApiController::class, 'syncData']);
-    
-    // Student Mutations
-    Route::post('/student', [\App\Http\Controllers\ApiController::class, 'addStudent']);
-    
-    // Tahfizh Setoran Mutations
-    Route::post('/setoran', [\App\Http\Controllers\ApiController::class, 'addSetoran']);
-    Route::delete('/setoran/{id}', [\App\Http\Controllers\ApiController::class, 'deleteSetoran']);
-    
-    // Perizinan (Leave) Mutations
-    Route::post('/permission', [\App\Http\Controllers\ApiController::class, 'addPermission']);
-    Route::post('/permission/{id}/approve', [\App\Http\Controllers\ApiController::class, 'approvePermission']);
-    Route::post('/permission/{id}/reject', [\App\Http\Controllers\ApiController::class, 'rejectPermission']);
-    
-    // UKS (Kesehatan) Mutations
-    Route::post('/medical-record', [\App\Http\Controllers\ApiController::class, 'addMedicalRecord']);
-    
-    // Halaqoh Mutations
-    Route::post('/halaqoh', [\App\Http\Controllers\ApiController::class, 'addHalaqoh']);
-    Route::post('/halaqoh/{id}', [\App\Http\Controllers\ApiController::class, 'updateHalaqoh']);
-    Route::delete('/halaqoh/{id}', [\App\Http\Controllers\ApiController::class, 'deleteHalaqoh']);
-    
-    // Finance (Billing) Mutations
-    Route::post('/generate-bill', [\App\Http\Controllers\ApiController::class, 'generateBill']);
-    Route::post('/pay-bill', [\App\Http\Controllers\ApiController::class, 'payBill']);
-    
-    // Academic Grade Mutations
-    Route::post('/grade', [\App\Http\Controllers\ApiController::class, 'saveGrade']);
+
+    Route::middleware('auth')->group(function () {
+        Route::get('/sync', [\App\Http\Controllers\ApiController::class, 'syncData']);
+
+        // Student Mutations — operasional harian sekolah
+        Route::post('/student', [\App\Http\Controllers\ApiController::class, 'addStudent']);
+
+        // Tahfizh Setoran Mutations — diisi musyrif/guru
+        Route::middleware('role:1,2,5')->group(function () {
+            Route::post('/setoran', [\App\Http\Controllers\ApiController::class, 'addSetoran']);
+            Route::delete('/setoran/{id}', [\App\Http\Controllers\ApiController::class, 'deleteSetoran']);
+        });
+
+        // Perizinan (Leave) Mutations — semua role boleh mengajukan;
+        // persetujuan hanya oleh admin.
+        Route::post('/permission', [\App\Http\Controllers\ApiController::class, 'addPermission']);
+        Route::middleware('role:1')->group(function () {
+            Route::post('/permission/{id}/approve', [\App\Http\Controllers\ApiController::class, 'approvePermission']);
+            Route::post('/permission/{id}/reject', [\App\Http\Controllers\ApiController::class, 'rejectPermission']);
+        });
+
+        // UKS (Kesehatan) Mutations
+        Route::post('/medical-record', [\App\Http\Controllers\ApiController::class, 'addMedicalRecord']);
+
+        // Halaqoh Mutations
+        Route::middleware('role:1,2,5')->group(function () {
+            Route::post('/halaqoh', [\App\Http\Controllers\ApiController::class, 'addHalaqoh']);
+            Route::post('/halaqoh/{id}', [\App\Http\Controllers\ApiController::class, 'updateHalaqoh']);
+            Route::delete('/halaqoh/{id}', [\App\Http\Controllers\ApiController::class, 'deleteHalaqoh']);
+        });
+
+        // Finance (Billing) Mutations — khusus Bendahara/Admin/Mudir
+        Route::middleware('role:1,6,7')->group(function () {
+            Route::post('/generate-bill', [\App\Http\Controllers\ApiController::class, 'generateBill']);
+            Route::post('/pay-bill', [\App\Http\Controllers\ApiController::class, 'payBill']);
+        });
+
+        // Academic Grade Mutations
+        Route::post('/grade', [\App\Http\Controllers\ApiController::class, 'saveGrade'])
+            ->middleware('role:1,5');
+    });
 });
 
 // App Version Check (Public — no auth required)

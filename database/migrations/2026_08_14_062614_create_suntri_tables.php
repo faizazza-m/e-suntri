@@ -21,7 +21,7 @@ return new class extends Migration
 
         // 2. Alter existing Users table
         Schema::table('users', function (Blueprint $table) {
-            $table->unsignedTinyInteger('role_id')->after('password')->default(4);
+            $table->unsignedBigInteger('role_id')->after('password')->default(4);
             $table->string('phone', 20)->nullable()->after('role_id');
             $table->string('foto', 255)->nullable()->after('phone');
             $table->tinyInteger('is_active')->default(1)->after('foto');

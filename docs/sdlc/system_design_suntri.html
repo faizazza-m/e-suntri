@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<style>
+    @page { margin: 70px 60px 70px 60px; }
+    body { font-family: DejaVu Sans, sans-serif; font-size: 11px; color: #1f2937; line-height: 1.55; }
+    h1 { font-size: 20px; color: #064e3b; margin: 0 0 6px 0; }
+    h2 { font-size: 15px; color: #064e3b; border-bottom: 2px solid #064e3b; padding-bottom: 4px; margin: 22px 0 10px 0; }
+    h3 { font-size: 12px; color: #065f46; margin: 14px 0 5px 0; }
+    p { margin: 4px 0 8px 0; text-align: justify; }
+    ul, ol { margin: 4px 0 8px 18px; padding: 0; }
+    li { margin-bottom: 3px; }
+    table { width: 100%; border-collapse: collapse; margin: 6px 0 12px 0; }
+    th { background: #064e3b; color: #fff; font-size: 10px; padding: 5px; border: 1px solid #064e3b; text-align: left; }
+    td { padding: 5px; border: 1px solid #cbd5e1; font-size: 10px; vertical-align: top; }
+    tr.alt td { background: #f1f5f9; }
+    .cover { text-align: center; padding-top: 150px; }
+    .cover .sub { font-size: 13px; color: #374151; margin-top: 8px; }
+    .cover .meta td { border: none; font-size: 12px; padding: 3px 6px; }
+    .pb { page-break-before: always; }
+    .small { font-size: 9px; color: #6b7280; }
+    code { font-family: DejaVu Sans Mono, monospace; font-size: 9.5px; background: #f1f5f9; padding: 1px 3px; }
+    .layer { border: 1.5px solid #059669; background: #ecfdf5; padding: 8px; text-align: center; margin: 0; }
+    .layer b { color: #064e3b; }
+    .layer.l2 { background: #d1fae5; }
+    .layer.l3 { background: #a7f3d0; }
+    .layer.l4 { background: #6ee7b7; }
+    .down { text-align: center; color: #059669; font-weight: bold; font-size: 14px; margin: 1px 0; }
+    .nb td { border: none; padding: 0; text-align: center; }
+    .step { background: #ecfdf5; border: 1.5px solid #059669; padding: 5px 4px; font-weight: bold; font-size: 9.5px; text-align: center; }
+    .dec { background: #fef3c7; border: 1.5px solid #d97706; padding: 5px 4px; font-weight: bold; font-size: 9.5px; text-align: center; }
+    .arrow { font-size: 15px; color: #059669; font-weight: bold; text-align: center; }
+    .wire { border: 1.5px solid #64748b; background: #f8fafc; padding: 6px; }
+    .wb { border: 1px solid #94a3b8; background: #ffffff; padding: 5px; font-size: 9.5px; text-align: center; }
+    .wh { border: 1px solid #064e3b; background: #064e3b; color: #fff; padding: 4px; font-size: 9.5px; text-align: center; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+    <div style="font-size:12px; letter-spacing:2px; color:#6b7280;">DRAFT LAPORAN SDLC - TUGAS 16</div>
+    <h1 style="font-size:26px; margin-top:30px;">Perancangan Sistem (System Design)</h1>
+    <div class="sub">SUNTRI - Sistem Informasi Manajemen Pesantren<br>dengan Sistem Pendukung Keputusan Santri Teladan (Metode SAW)</div>
+
+    <table class="meta" style="width:60%; margin:90px auto 0 auto;">
+        <tr><td style="width:35%;">Nama</td><td>: Faiz</td></tr>
+        <tr><td>NIM</td><td>: 2411070020</td></tr>
+        <tr><td>Kelas</td><td>: IT-7 Sabtu</td></tr>
+        <tr><td>Mata Kuliah</td><td>: Rekayasa Perangkat Lunak</td></tr>
+        <tr><td>Bagian SDLC</td><td>: System Design (NIM genap)</td></tr>
+        <tr><td>Tanggal</td><td>: 14 November 2026</td></tr>
+    </table>
+</div>
+
+<!-- ============ DAFTAR ISI ============ -->
+<div class="pb"></div>
+<h2>Daftar Isi</h2>
+<ol>
+    <li>Pendahuluan</li>
+    <li>Arsitektur Sistem</li>
+    <li>Perancangan Proses (Use Case dan Alur Proses)</li>
+    <li>Perancangan Basis Data</li>
+    <li>Perancangan Hak Akses (Keamanan)</li>
+    <li>Perancangan Algoritma SPK (SAW)</li>
+    <li>Perancangan Antarmuka</li>
+    <li>Perancangan Laporan</li>
+    <li>Kesimpulan</li>
+</ol>
+
+<!-- ============ 1 ============ -->
+<h2>1. Pendahuluan</h2>
+<p>Dokumen ini adalah draft bagian <b>System Design</b> dari laporan SDLC proyek <b>SUNTRI</b>. System Design menerjemahkan hasil analisis kebutuhan menjadi rancangan teknis yang dapat langsung diimplementasikan: arsitektur, proses, basis data, hak akses, algoritma, antarmuka, dan laporan.</p>
+
+<h3>1.1 Ringkasan Sistem</h3>
+<p>SUNTRI adalah aplikasi web untuk mengelola data pesantren: santri, kelas, halaqoh, setoran hafalan, kehadiran, nilai akademik, keuangan, dan laporan guru. Sistem juga memiliki SPK Santri Teladan dengan metode <i>Simple Additive Weighting</i> (SAW) berbasis 7 kriteria.</p>
+
+<h3>1.2 Ringkasan Kebutuhan yang Menjadi Dasar Desain</h3>
+<table>
+    <tr><th style="width:12%;">Kode</th><th>Kebutuhan</th></tr>
+    <tr><td>F-01</td><td>Login dan pembatasan akses berdasarkan peran.</td></tr>
+    <tr class="alt"><td>F-02</td><td>Pengelolaan data santri, kelas, dan halaqoh.</td></tr>
+    <tr><td>F-03</td><td>Pencatatan setoran Ziyadah, Muroja'ah, dan Tasmi' beserta nilai.</td></tr>
+    <tr class="alt"><td>F-04</td><td>Pencatatan kehadiran harian (hadir, sakit, izin, alpha).</td></tr>
+    <tr><td>F-05</td><td>Pengaturan bobot 7 kriteria SAW dengan validasi total 100%.</td></tr>
+    <tr class="alt"><td>F-06</td><td>Perhitungan nilai preferensi dan leaderboard santri.</td></tr>
+    <tr><td>F-07</td><td>Cetak laporan PDF per minggu, bulan, atau semester.</td></tr>
+</table>
+
+<!-- ============ 2 ============ -->
+<h2>2. Arsitektur Sistem</h2>
+<p>SUNTRI memakai arsitektur <b>MVC (Model-View-Controller)</b> pada framework Laravel, dengan basis data MySQL. Pengguna mengakses sistem lewat peramban web.</p>
+
+<div class="layer"><b>Lapisan Pengguna</b><br>Admin, Musyrif, Guru, Mudir, Bendahara, Wali Santri (peramban web)</div>
+<div class="down">&#9660;</div>
+<div class="layer l2"><b>Lapisan Presentasi (View)</b><br>Blade Template, Tailwind CSS, Chart.js (layout terpisah per peran)</div>
+<div class="down">&#9660;</div>
+<div class="layer l3"><b>Lapisan Logika Bisnis (Route, Middleware, Controller)</b><br>Route &rarr; Middleware <code>auth</code> dan <code>EnsureRole</code> &rarr; Controller (SpkController, ReportController, dll.)</div>
+<div class="down">&#9660;</div>
+<div class="layer l3"><b>Lapisan Data (Model Eloquent)</b><br>Santri, Setoran, Kehadiran, NilaiAkademik, Prestasi, SpkKriteria, SpkPenilaian, dll.</div>
+<div class="down">&#9660;</div>
+<div class="layer l4"><b>Basis Data MySQL (LAMPP)</b><br>Database <code>suntri</code></div>
+
+<h3>2.1 Komponen Pendukung</h3>
+<table>
+    <tr><th style="width:28%;">Komponen</th><th>Fungsi</th></tr>
+    <tr><td>laravel-dompdf</td><td>Membuat dokumen laporan PDF dari template Blade.</td></tr>
+    <tr class="alt"><td>Chart.js</td><td>Grafik hafalan pada dashboard (harian, pekanan, bulanan).</td></tr>
+    <tr><td>Seeder</td><td>Mengisi data awal dan data dummy ke MySQL.</td></tr>
+    <tr class="alt"><td>API Mobile (<code>/api/mobile</code>)</td><td>Endpoint login dan sinkronisasi data untuk aplikasi mobile.</td></tr>
+</table>
+
+<!-- ============ 3 ============ -->
+<h2>3. Perancangan Proses</h2>
+<h3>3.1 Rancangan Use Case</h3>
+<table>
+    <tr><th style="width:11%;">ID</th><th style="width:40%;">Use Case</th><th>Aktor</th></tr>
+    <tr><td>UC-01</td><td>Login dan Autentikasi Multi-Role</td><td>Semua aktor</td></tr>
+    <tr class="alt"><td>UC-02</td><td>Kelola Master Data Santri dan Kelas</td><td>Admin</td></tr>
+    <tr><td>UC-03</td><td>Kelola Kelompok Halaqoh</td><td>Admin</td></tr>
+    <tr class="alt"><td>UC-04</td><td>Catat Setoran Tahfizh</td><td>Musyrif</td></tr>
+    <tr><td>UC-05</td><td>Catat Presensi Kehadiran</td><td>Admin, Musyrif</td></tr>
+    <tr class="alt"><td>UC-06</td><td>Input Nilai Akademik</td><td>Guru</td></tr>
+    <tr><td>UC-07</td><td>Konfigurasi Bobot 7 Kriteria SAW (include: Validasi Total Bobot 100%)</td><td>Admin</td></tr>
+    <tr class="alt"><td>UC-08</td><td>Hitung dan Lihat Leaderboard SPK (extend: Input Prestasi C5 dan Pelanggaran C7)</td><td>Admin, Mudir</td></tr>
+    <tr><td>UC-09</td><td>Cetak Laporan PDF (minggu / bulan / semester)</td><td>Admin, Musyrif, Mudir</td></tr>
+    <tr class="alt"><td>UC-10</td><td>Pantau Progres Hafalan dan Nilai Santri</td><td>Wali Santri</td></tr>
+</table>
+<p class="small">UC-02 sampai UC-10 memiliki relasi &lt;&lt;include&gt;&gt; ke UC-01 (Login).</p>
+
+<h3>3.2 Alur Proses: Konfigurasi Bobot SAW (UC-07)</h3>
+<table class="nb" style="margin:6px 0;">
+    <tr>
+        <td style="width:19%;"><div class="step">Admin buka halaman SPK</div></td><td class="arrow" style="width:3%;">&rarr;</td>
+        <td style="width:19%;"><div class="step">Ubah bobot C1-C7</div></td><td class="arrow" style="width:3%;">&rarr;</td>
+        <td style="width:19%;"><div class="step">Klik Simpan</div></td><td class="arrow" style="width:3%;">&rarr;</td>
+        <td style="width:19%;"><div class="dec">Total bobot = 100%?</div></td>
+    </tr>
+</table>
+<table>
+    <tr><th style="width:20%;">Kondisi</th><th>Tindakan Sistem</th></tr>
+    <tr><td>Ya (100%)</td><td>Bobot disimpan ke tabel <code>spk_kriterias</code>, tampil pesan sukses, leaderboard dihitung ulang.</td></tr>
+    <tr class="alt"><td>Tidak</td><td>Penyimpanan ditolak, tampil pesan "Total bobot kriteria harus pas 100%. Saat ini berjumlah X%."</td></tr>
+</table>
+
+<h3>3.3 Alur Proses: Cetak Laporan PDF (UC-09)</h3>
+<table class="nb" style="margin:6px 0;">
+    <tr>
+        <td style="width:19%;"><div class="step">Klik Cetak PDF</div></td><td class="arrow" style="width:3%;">&rarr;</td>
+        <td style="width:19%;"><div class="step">Pilih minggu / bulan / semester</div></td><td class="arrow" style="width:3%;">&rarr;</td>
+        <td style="width:19%;"><div class="step">Sistem tentukan rentang tanggal</div></td><td class="arrow" style="width:3%;">&rarr;</td>
+        <td style="width:19%;"><div class="step">Filter data lalu render PDF</div></td>
+    </tr>
+</table>
+
+<h3>3.4 Rancangan Interaksi (Sequence): Perhitungan Leaderboard</h3>
+<table>
+    <tr><th style="width:6%;">No</th><th style="width:30%;">Dari &rarr; Ke</th><th>Pesan</th></tr>
+    <tr><td>1</td><td>Admin &rarr; Route</td><td>GET <code>/admin/spk</code></td></tr>
+    <tr class="alt"><td>2</td><td>Route &rarr; Middleware</td><td>Periksa sesi login dan peran Admin</td></tr>
+    <tr><td>3</td><td>Middleware &rarr; SpkController</td><td>Teruskan permintaan bila berhak, tolak (403) bila tidak</td></tr>
+    <tr class="alt"><td>4</td><td>SpkController &rarr; Model</td><td>Ambil kriteria, santri beserta setoran, kehadiran, nilai akademik, prestasi</td></tr>
+    <tr><td>5</td><td>Model &rarr; MySQL</td><td>Query data ke database <code>suntri</code></td></tr>
+    <tr class="alt"><td>6</td><td>SpkController</td><td>Normalisasi matriks, kalikan bobot, urutkan skor V</td></tr>
+    <tr><td>7</td><td>SpkController &rarr; View</td><td>Kirim data <code>kriterias</code>, <code>rankings</code>, <code>totalBobot</code></td></tr>
+    <tr class="alt"><td>8</td><td>View &rarr; Admin</td><td>Tampilkan panel bobot dan tabel leaderboard</td></tr>
+</table>
+
+<!-- ============ 4 ============ -->
+<h2>4. Perancangan Basis Data</h2>
+<h3>4.1 Relasi Antar Entitas</h3>
+<table>
+    <tr><th style="width:26%;">Entitas Induk</th><th style="width:12%;">Kardinalitas</th><th style="width:26%;">Entitas Anak</th><th>Keterangan</th></tr>
+    <tr><td>roles</td><td>1 : N</td><td>users</td><td>Satu peran dimiliki banyak pengguna</td></tr>
+    <tr class="alt"><td>kelas</td><td>1 : N</td><td>santri</td><td>Satu kelas berisi banyak santri</td></tr>
+    <tr><td>halaqoh</td><td>1 : N</td><td>santri</td><td>Satu halaqoh membina banyak santri</td></tr>
+    <tr class="alt"><td>users (musyrif)</td><td>1 : N</td><td>halaqoh</td><td>Musyrif mengampu halaqoh</td></tr>
+    <tr><td>santri</td><td>1 : N</td><td>wali_santri</td><td>Santri memiliki data wali</td></tr>
+    <tr class="alt"><td>santri</td><td>1 : 1</td><td>hafalan_santri</td><td>Ringkasan capaian hafalan</td></tr>
+    <tr><td>santri</td><td>1 : N</td><td>setoran</td><td>Riwayat setoran hafalan</td></tr>
+    <tr class="alt"><td>santri</td><td>1 : N</td><td>kehadiran</td><td>Unik per santri per tanggal</td></tr>
+    <tr><td>santri</td><td>1 : N</td><td>nilai_akademik</td><td>Nilai per mata pelajaran</td></tr>
+    <tr class="alt"><td>mata_pelajaran</td><td>1 : N</td><td>nilai_akademik</td><td>Satu mapel punya banyak nilai</td></tr>
+    <tr><td>santri</td><td>1 : 1</td><td>spk_penilaians</td><td>Penilaian manual SPK</td></tr>
+</table>
+
+<h3>4.2 Kamus Data (Tabel Inti)</h3>
+<table>
+    <tr><th style="width:17%;">Tabel</th><th style="width:30%;">Kolom</th><th>Tipe dan Constraint</th></tr>
+    <tr><td rowspan="5">santri</td><td>id</td><td>BIGINT, PK, auto increment</td></tr>
+    <tr class="alt"><td>nis</td><td>VARCHAR(20), UNIQUE</td></tr>
+    <tr><td>nama, jenis_kelamin</td><td>VARCHAR(150); ENUM L/P</td></tr>
+    <tr class="alt"><td>kelas_id, halaqoh_id, user_id</td><td>FK ke kelas, halaqoh, users (nullable)</td></tr>
+    <tr><td>status</td><td>ENUM aktif / alumni / keluar</td></tr>
+    <tr class="alt"><td rowspan="5">setoran</td><td>santri_id, musyrif_id</td><td>FK ke santri (cascade), users</td></tr>
+    <tr><td>tanggal</td><td>DATE</td></tr>
+    <tr class="alt"><td>jenis</td><td>ENUM hafalan_baru / murajaah / tasmi</td></tr>
+    <tr><td>surah, juz, ayat_dari, ayat_sampai</td><td>VARCHAR, TINYINT, SMALLINT</td></tr>
+    <tr class="alt"><td>nilai</td><td>ENUM Mumtaz / Jayyid Jiddan / Jayyid / Maqbul / Rosib</td></tr>
+    <tr><td rowspan="3">kehadiran</td><td>santri_id, dicatat_oleh</td><td>FK ke santri (cascade), users</td></tr>
+    <tr class="alt"><td>tanggal, status</td><td>DATE; ENUM hadir / sakit / izin / alpha</td></tr>
+    <tr><td>(santri_id, tanggal)</td><td>UNIQUE gabungan</td></tr>
+    <tr class="alt"><td rowspan="2">spk_kriterias</td><td>kode, nama</td><td>VARCHAR, kode UNIQUE (C1-C7)</td></tr>
+    <tr><td>bobot, sifat</td><td>FLOAT (persen); ENUM benefit / cost</td></tr>
+    <tr class="alt"><td rowspan="2">spk_penilaians</td><td>santri_id</td><td>FK ke santri (cascade)</td></tr>
+    <tr><td>c1_nilai ... c7_nilai, periode</td><td>FLOAT nullable; VARCHAR nullable</td></tr>
+</table>
+
+<!-- ============ 5 ============ -->
+<h2>5. Perancangan Hak Akses (Keamanan)</h2>
+<p>Akses dibatasi oleh middleware <code>auth</code> (harus login) dan <code>EnsureRole</code> (pemeriksaan <code>role_id</code>). Pengguna tanpa sesi akan mendapat HTTP 401, pengguna dengan peran tidak sesuai mendapat HTTP 403. Kelompok route dipisah per peran dengan prefix masing-masing.</p>
+<table>
+    <tr><th style="width:18%;">Peran</th><th style="width:22%;">Prefix Route</th><th>Cakupan Akses</th></tr>
+    <tr><td>Admin (role 1)</td><td><code>/admin</code></td><td>Master data, akademik, kehadiran, kamar, keuangan, SPK SAW, laporan PDF</td></tr>
+    <tr class="alt"><td>Musyrif (role 2)</td><td><code>/musyrif</code></td><td>Setoran, kehadiran, rekap tahfizh, chat, pengumuman</td></tr>
+    <tr><td>Guru</td><td><code>/guru</code></td><td>Laporan mengajar dan nilai akademik</td></tr>
+    <tr class="alt"><td>Mudir (role 6)</td><td><code>/mudir</code></td><td>Dashboard eksekutif, laporan hafalan, kehadiran, keuangan</td></tr>
+    <tr><td>Bendahara (role 7)</td><td><code>/bendahara</code></td><td>Tagihan, pembayaran, monitoring laporan guru</td></tr>
+    <tr class="alt"><td>Wali Santri</td><td><code>/wali</code></td><td>Pantau progres anak (hafalan, kehadiran, nilai, tagihan)</td></tr>
+</table>
+<ul>
+    <li>Kata sandi disimpan terenkripsi (hash).</li>
+    <li>Form memakai token CSRF.</li>
+    <li>Foreign key menjaga integritas data antar tabel.</li>
+</ul>
+
+<!-- ============ 6 ============ -->
+<h2>6. Perancangan Algoritma SPK (SAW)</h2>
+<h3>6.1 Rancangan Kriteria</h3>
+<table>
+    <tr><th>Kode</th><th>Kriteria</th><th>Sifat</th><th>Bobot Awal</th><th>Cara Perolehan Nilai</th></tr>
+    <tr><td>C1</td><td>Hafalan Baru (Ziyadah)</td><td>Benefit</td><td>20%</td><td>Jumlah setoran jenis hafalan_baru</td></tr>
+    <tr class="alt"><td>C2</td><td>Muroja'ah</td><td>Benefit</td><td>15%</td><td>Jumlah setoran jenis murajaah</td></tr>
+    <tr><td>C3</td><td>Tajwid dan Kelancaran</td><td>Benefit</td><td>15%</td><td>Rata-rata nilai setoran (Mumtaz 95, Jayyid Jiddan 85, Jayyid 75, Maqbul 65, Rosib 50)</td></tr>
+    <tr class="alt"><td>C4</td><td>Nilai Akademik</td><td>Benefit</td><td>15%</td><td>Rata-rata nilai_akhir</td></tr>
+    <tr><td>C5</td><td>Prestasi</td><td>Benefit</td><td>10%</td><td>Jumlah prestasi / input admin</td></tr>
+    <tr class="alt"><td>C6</td><td>Kehadiran</td><td>Benefit</td><td>15%</td><td>Persentase status hadir</td></tr>
+    <tr><td>C7</td><td>Pelanggaran</td><td>Cost</td><td>10%</td><td>Input admin (semakin kecil semakin baik)</td></tr>
+</table>
+
+<h3>6.2 Langkah Algoritma</h3>
+<ol>
+    <li>Pastikan tujuh kriteria tersedia di <code>spk_kriterias</code>; jika tidak, buat dengan bobot default.</li>
+    <li>Bentuk matriks keputusan X: satu baris per santri, satu kolom per kriteria (C1-C7).</li>
+    <li>Cari nilai maksimum tiap kriteria Benefit dan nilai minimum kriteria Cost.</li>
+    <li>Normalisasi: Benefit R = X / Max(X). Cost R = Min(X) / X (jika pelanggaran 0, R = 1).</li>
+    <li>Hitung nilai preferensi: V = jumlah (bobot x R) untuk C1 sampai C7, dengan bobot dalam bentuk pecahan (persen / 100).</li>
+    <li>Urutkan santri dari V tertinggi ke terendah sebagai leaderboard.</li>
+</ol>
+
+<!-- ============ 7 ============ -->
+<h2>7. Perancangan Antarmuka</h2>
+<h3>7.1 Dashboard Admin</h3>
+<div class="wire">
+    <table class="nb"><tr>
+        <td style="width:22%;"><div class="wh">Sidebar menu</div></td>
+        <td style="width:2%;"></td>
+        <td><div class="wh">Header: Dashboard Utama | tombol Cetak PDF (dropdown periode) | tanggal</div></td>
+    </tr></table>
+    <table class="nb" style="margin-top:4px;"><tr>
+        <td style="width:22%;"><div class="wb" style="height:90px;">Dashboard<br>Data Pengguna<br>Akademik<br>Kehadiran<br>Tahfizh<br>Keuangan<br>SPK Santri Teladan</div></td>
+        <td style="width:2%;"></td>
+        <td>
+            <table class="nb"><tr>
+                <td><div class="wb">Total Santri</div></td><td style="width:1%;"></td>
+                <td><div class="wb">Hadir Hari Ini</div></td><td style="width:1%;"></td>
+                <td><div class="wb">Setoran</div></td><td style="width:1%;"></td>
+                <td><div class="wb">Izin</div></td><td style="width:1%;"></td>
+                <td><div class="wb">Sakit</div></td><td style="width:1%;"></td>
+                <td><div class="wb">Tagihan</div></td>
+            </tr></table>
+            <div class="wb" style="margin-top:4px; height:50px;">Grafik hafalan (harian / pekanan / bulanan) dan tabel kehadiran</div>
+        </td>
+    </tr></table>
+</div>
+
+<h3>7.2 Halaman SPK Santri Teladan</h3>
+<div class="wire">
+    <div class="wh">Judul: SPK Santri Teladan (Metode SAW) | Badge Total Bobot: 100% (Valid)</div>
+    <table class="nb" style="margin-top:4px;"><tr>
+        <td style="width:34%;"><div class="wb" style="height:95px;"><b>Pengaturan 7 Kriteria SAW</b><br>Tabel kode, sifat, input bobot (%)<br>Tombol Simpan Perubahan Bobot<br>Keterangan sumber data</div></td>
+        <td style="width:2%;"></td>
+        <td><div class="wb" style="height:95px;"><b>Tabel Penilaian dan Leaderboard</b><br>Rank | Santri | C1 | C2 | C3 | C4 | C5 (input) | C6 | C7 (input) | Skor V<br>Santri terurut dari skor tertinggi</div></td>
+    </tr></table>
+</div>
+
+<h3>7.3 Prinsip Desain Antarmuka</h3>
+<ul>
+    <li>Layout dan menu dipisahkan per peran agar pengguna hanya melihat fitur yang relevan.</li>
+    <li>Pesan sukses (hijau) dan galat (merah) ditampilkan jelas setelah setiap aksi.</li>
+    <li>Tampilan responsif dengan kartu statistik dan tabel yang dapat digulir.</li>
+</ul>
+
+<!-- ============ 8 ============ -->
+<h2>8. Perancangan Laporan</h2>
+<table>
+    <tr><th style="width:28%;">Aspek</th><th>Rancangan</th></tr>
+    <tr><td>Format</td><td>PDF, kertas A4 landscape, dibuat dengan DomPDF dari template Blade.</td></tr>
+    <tr class="alt"><td>Kop</td><td>Nama yayasan dan ma'had, alamat, serta kontak.</td></tr>
+    <tr><td>Judul dan periode</td><td>Judul otomatis mengikuti pilihan (Mingguan, Bulanan, atau Semester Ganjil/Genap) beserta rentang tanggal.</td></tr>
+    <tr class="alt"><td>Isi tabel</td><td>No, NIS, Nama, Halaqoh, Capaian Juz, rekap kehadiran (hadir, sakit, izin, alpha, persen), rekap setoran (hafalan baru, muroja'ah, total).</td></tr>
+    <tr><td>Rentang periode</td><td>Minggu: Senin sampai hari ini. Bulan: tanggal 1 sampai hari ini. Semester: Ganjil Juli-Desember, Genap Januari-Juni.</td></tr>
+    <tr class="alt"><td>Nama file</td><td><code>Laporan_Rekapitulasi_Santri_[Periode]_[Tanggal].pdf</code></td></tr>
+</table>
+
+<!-- ============ 9 ============ -->
+<h2>9. Kesimpulan</h2>
+<p>Rancangan sistem SUNTRI menggunakan arsitektur MVC Laravel dengan basis data MySQL yang relasional. Proses utama, hak akses per peran, algoritma SAW, antarmuka, dan format laporan sudah dirancang secara terstruktur sehingga siap menjadi acuan implementasi dan pengujian pada tahap SDLC berikutnya.</p>
+
+</body>
+</html>
+

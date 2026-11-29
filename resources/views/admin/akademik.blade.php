@@ -117,7 +117,7 @@
                                 </span>
                             </div>
                             <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                                <form action="{{ route('akademik.jadwal.destroy', $jdwl->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus jadwal ini?');">
+                                <form action="{{ route('admin.akademik.jadwal.destroy', $jdwl->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus jadwal ini?');">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="w-6 h-6 rounded-full bg-error/10 text-error flex items-center justify-center hover:bg-error hover:text-white transition-colors">
@@ -205,7 +205,7 @@
                                         <button onclick="editKelas({{ $kls->id }}, '{{ addslashes($kls->nama) }}', '{{ $kls->tingkat }}', {{ $kls->kapasitas }}, '{{ $kls->wali_kelas_id }}', {{ json_encode($kls->santri->pluck('id')) }})" class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center text-primary transition-colors" title="Edit Kelas">
                                             <span class="material-symbols-outlined text-sm">edit</span>
                                         </button>
-                                        <form action="{{ route('akademik.kelas.destroy', $kls->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus kelas ini?');">
+                                        <form action="{{ route('admin.akademik.kelas.destroy', $kls->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus kelas ini?');">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="w-8 h-8 rounded-full hover:bg-error/10 flex items-center justify-center text-error transition-colors" title="Hapus Kelas">
@@ -235,25 +235,25 @@
 
             {{-- Quick Links Akademik --}}
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                <a href="{{ route('akademik.nilai') }}" class="glassmorphism p-4 rounded-xl border border-white/20 hover:border-primary/40 hover:shadow-md transition-all flex flex-col items-center justify-center gap-2 text-center group">
+                <a href="{{ route('admin.akademik.nilai') }}" class="glassmorphism p-4 rounded-xl border border-white/20 hover:border-primary/40 hover:shadow-md transition-all flex flex-col items-center justify-center gap-2 text-center group">
                     <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-colors">
                         <span class="material-symbols-outlined text-primary group-hover:text-white transition-colors" style="font-variation-settings:'FILL' 1;">assignment</span>
                     </div>
                     <span class="text-xs font-bold text-on-surface">Data Nilai</span>
                 </a>
-                <a href="{{ route('akademik.mapel') }}" class="glassmorphism p-4 rounded-xl border border-white/20 hover:border-secondary/40 hover:shadow-md transition-all flex flex-col items-center justify-center gap-2 text-center group">
+                <a href="{{ route('admin.akademik.mapel') }}" class="glassmorphism p-4 rounded-xl border border-white/20 hover:border-secondary/40 hover:shadow-md transition-all flex flex-col items-center justify-center gap-2 text-center group">
                     <div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center group-hover:bg-secondary transition-colors">
                         <span class="material-symbols-outlined text-secondary group-hover:text-white transition-colors" style="font-variation-settings:'FILL' 1;">book</span>
                     </div>
                     <span class="text-xs font-bold text-on-surface">Mata Pelajaran</span>
                 </a>
-                <a href="{{ route('akademik.ujian') }}" class="glassmorphism p-4 rounded-xl border border-white/20 hover:border-orange-500/40 hover:shadow-md transition-all flex flex-col items-center justify-center gap-2 text-center group">
+                <a href="{{ route('admin.akademik.ujian') }}" class="glassmorphism p-4 rounded-xl border border-white/20 hover:border-orange-500/40 hover:shadow-md transition-all flex flex-col items-center justify-center gap-2 text-center group">
                     <div class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center group-hover:bg-orange-500 transition-colors">
                         <span class="material-symbols-outlined text-orange-600 group-hover:text-white transition-colors" style="font-variation-settings:'FILL' 1;">history_edu</span>
                     </div>
                     <span class="text-xs font-bold text-on-surface">Ujian & Tugas</span>
                 </a>
-                <a href="{{ route('akademik.raport') }}" class="glassmorphism p-4 rounded-xl border border-white/20 hover:border-purple-500/40 hover:shadow-md transition-all flex flex-col items-center justify-center gap-2 text-center group">
+                <a href="{{ route('admin.akademik.raport') }}" class="glassmorphism p-4 rounded-xl border border-white/20 hover:border-purple-500/40 hover:shadow-md transition-all flex flex-col items-center justify-center gap-2 text-center group">
                     <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center group-hover:bg-purple-600 transition-colors">
                         <span class="material-symbols-outlined text-purple-600 group-hover:text-white transition-colors" style="font-variation-settings:'FILL' 1;">description</span>
                     </div>
@@ -276,7 +276,7 @@
                 <span class="material-symbols-outlined">close</span>
             </button>
         </div>
-        <form method="POST" action="{{ route('akademik.kelas.store') }}" class="p-8 space-y-5">
+        <form method="POST" action="{{ route('admin.akademik.kelas.store') }}" class="p-8 space-y-5">
             @csrf
             <div>
                 <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Nama Kelas</label>
@@ -399,7 +399,7 @@
                 <span class="material-symbols-outlined">close</span>
             </button>
         </div>
-        <form method="POST" action="{{ route('akademik.jadwal.store') }}" class="p-8 space-y-5">
+        <form method="POST" action="{{ route('admin.akademik.jadwal.store') }}" class="p-8 space-y-5">
             @csrf
             <div class="grid grid-cols-2 gap-4">
                 <div>
@@ -500,7 +500,7 @@
                                     <button onclick="editJadwal({{ $jdwl->id }}, {{ $jdwl->kelas_id }}, {{ $jdwl->mapel_id }}, '{{ $jdwl->hari }}', '{{ \Carbon\Carbon::parse($jdwl->jam_mulai)->format('H:i') }}', '{{ \Carbon\Carbon::parse($jdwl->jam_selesai)->format('H:i') }}', '{{ $jdwl->ruang }}')" class="w-7 h-7 rounded-full hover:bg-surface-container flex items-center justify-center text-primary transition-colors" title="Edit Jadwal">
                                         <span class="material-symbols-outlined text-[16px]">edit</span>
                                     </button>
-                                    <form action="{{ route('akademik.jadwal.destroy', $jdwl->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus jadwal ini?');">
+                                    <form action="{{ route('admin.akademik.jadwal.destroy', $jdwl->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus jadwal ini?');">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="w-7 h-7 rounded-full hover:bg-error/10 flex items-center justify-center text-error transition-colors" title="Hapus Jadwal">

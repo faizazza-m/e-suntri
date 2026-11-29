@@ -123,7 +123,7 @@
 
                     {{-- Actions --}}
                     <div class="shrink-0 flex flex-col items-center opacity-0 group-hover:opacity-100 transition-opacity relative z-10 mt-2">
-                        <form action="{{ route('pengumuman.destroy', $p->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus pengumuman ini?');">
+                        <form action="{{ route('admin.pengumuman.destroy', $p->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus pengumuman ini?');">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="w-8 h-8 rounded-full bg-error/10 text-error flex items-center justify-center hover:bg-error hover:text-white transition-colors shadow-sm" title="Hapus Pengumuman">
@@ -154,7 +154,7 @@
                 <span class="material-symbols-outlined">close</span>
             </button>
         </div>
-        <form method="POST" action="{{ route('pengumuman.store') }}" class="p-8 space-y-5 max-h-[80vh] overflow-y-auto">
+        <form method="POST" action="{{ route('admin.pengumuman.store') }}" class="p-8 space-y-5 max-h-[80vh] overflow-y-auto">
             @csrf
             
             <div>

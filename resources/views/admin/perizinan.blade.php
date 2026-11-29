@@ -52,7 +52,7 @@
 
     <section class="space-y-5">
         {{-- Filter Bar --}}
-        <form action="{{ route('perizinan') }}" method="GET" class="flex flex-wrap items-center justify-between gap-4 glassmorphism p-4 rounded-xl">
+        <form action="{{ route('admin.perizinan') }}" method="GET" class="flex flex-wrap items-center justify-between gap-4 glassmorphism p-4 rounded-xl">
             <div class="flex items-center gap-4 flex-1 min-w-[260px]">
                 <div class="relative flex-1">
                     <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">filter_list</span>
@@ -180,7 +180,7 @@
                 <span class="material-symbols-outlined">close</span>
             </button>
         </div>
-        <form method="POST" action="{{ route('perizinan.store') }}" class="p-8 space-y-4">
+        <form method="POST" action="{{ route('admin.perizinan.store') }}" class="p-8 space-y-4">
             @csrf
             
             <div>

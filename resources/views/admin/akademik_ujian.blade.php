@@ -55,7 +55,7 @@
 
             {{-- Delete Button --}}
             <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                <form action="{{ route('akademik.ujian.destroy', $ujian->id) }}" method="POST" onsubmit="return confirm('Yakin menghapus agenda ini?');">
+                <form action="{{ route('admin.akademik.ujian.destroy', $ujian->id) }}" method="POST" onsubmit="return confirm('Yakin menghapus agenda ini?');">
                     @csrf @method('DELETE')
                     <button type="submit" class="w-8 h-8 rounded-full hover:bg-error/10 flex items-center justify-center text-error transition-colors" title="Hapus Agenda">
                         <span class="material-symbols-outlined text-sm">delete</span>
@@ -85,7 +85,7 @@
                 <span class="material-symbols-outlined">close</span>
             </button>
         </div>
-        <form method="POST" action="{{ route('akademik.ujian.store') }}" class="p-8 space-y-4">
+        <form method="POST" action="{{ route('admin.akademik.ujian.store') }}" class="p-8 space-y-4">
             @csrf
             <div>
                 <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Judul Agenda</label>

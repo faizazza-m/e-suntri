@@ -180,12 +180,12 @@
                     <div class="p-2">
                         @php
                             $searchLinks = [
-                                ['icon'=>'school',              'label'=>'Akademik',        'href'=>route('akademik'),       'color'=>'text-secondary'],
-                                ['icon'=>'menu_book',           'label'=>'Tahfizh Center',  'href'=>route('tahfizh'),        'color'=>'text-primary'],
-                                ['icon'=>'payments',            'label'=>'Keuangan',        'href'=>route('keuangan'),       'color'=>'text-purple-600'],
-                                ['icon'=>'assignment_turned_in','label'=>'Perizinan',       'href'=>route('perizinan'),      'color'=>'text-orange-600'],
-                                ['icon'=>'campaign',            'label'=>'Pengumuman',      'href'=>route('pengumuman'),     'color'=>'text-blue-600'],
-                                ['icon'=>'medical_services',    'label'=>'Kesehatan',       'href'=>route('kesehatan'),      'color'=>'text-error'],
+                                ['icon'=>'school',              'label'=>'Akademik',        'href'=>route('admin.akademik'),       'color'=>'text-secondary'],
+                                ['icon'=>'menu_book',           'label'=>'Tahfizh Center',  'href'=>route('admin.tahfizh'),        'color'=>'text-primary'],
+                                ['icon'=>'payments',            'label'=>'Keuangan',        'href'=>route('admin.keuangan'),       'color'=>'text-purple-600'],
+                                ['icon'=>'assignment_turned_in','label'=>'Perizinan',       'href'=>route('admin.perizinan'),      'color'=>'text-orange-600'],
+                                ['icon'=>'campaign',            'label'=>'Pengumuman',      'href'=>route('admin.pengumuman'),     'color'=>'text-blue-600'],
+                                ['icon'=>'medical_services',    'label'=>'Kesehatan',       'href'=>route('admin.kesehatan'),      'color'=>'text-error'],
                             ];
                         @endphp
                         @foreach($searchLinks as $sl)
@@ -226,7 +226,7 @@
                     <div class="max-h-72 overflow-y-auto custom-scrollbar">
                         @php $perizinanPending = \App\Models\Perizinan::with('santri')->where('status','pending')->orderByDesc('created_at')->take(5)->get(); @endphp
                         @forelse($perizinanPending as $pz)
-                        <a href="{{ route('perizinan') }}" class="flex gap-3 px-4 py-3 hover:bg-surface-container border-b border-outline-variant/10 transition-colors">
+                        <a href="{{ route('admin.perizinan') }}" class="flex gap-3 px-4 py-3 hover:bg-surface-container border-b border-outline-variant/10 transition-colors">
                             <div class="w-8 h-8 rounded-full bg-orange-100 flex-shrink-0 flex items-center justify-center">
                                 <span class="material-symbols-outlined text-orange-600 text-sm" style="font-variation-settings:'FILL' 1;">assignment_turned_in</span>
                             </div>
@@ -245,7 +245,7 @@
                         @endforelse
                     </div>
                     <div class="p-2">
-                        <a href="{{ route('perizinan') }}" class="block text-center text-xs font-bold text-primary py-2 hover:bg-surface-container rounded-xl transition-colors">
+                        <a href="{{ route('admin.perizinan') }}" class="block text-center text-xs font-bold text-primary py-2 hover:bg-surface-container rounded-xl transition-colors">
                             Lihat Semua Perizinan →
                         </a>
                     </div>
@@ -268,7 +268,7 @@
                         @php
                             $settingItems = [
                                 ['icon'=>'manage_accounts',       'label'=>'Manajemen Pengguna', 'href'=>'#',                    'color'=>'text-primary'],
-                                ['icon'=>'school',                'label'=>'Pengaturan Kelas',   'href'=>route('akademik'),       'color'=>'text-secondary'],
+                                ['icon'=>'school',                'label'=>'Pengaturan Kelas',   'href'=>route('admin.akademik'),       'color'=>'text-secondary'],
                                 ['icon'=>'mosque',                'label'=>'Profil Pesantren',   'href'=>'#',                    'color'=>'text-emerald-600'],
                                 ['icon'=>'notifications_active',  'label'=>'Notifikasi',         'href'=>'#',                    'color'=>'text-orange-500'],
                             ];

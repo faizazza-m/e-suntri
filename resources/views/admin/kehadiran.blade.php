@@ -14,7 +14,7 @@
 
     <!-- Filters & Actions -->
     <div class="glass-card rounded-2xl p-6 mb-8 delay-1">
-        <form method="GET" action="{{ route('kehadiran') }}" class="flex flex-col md:flex-row items-end gap-4">
+        <form method="GET" action="{{ route('admin.kehadiran') }}" class="flex flex-col md:flex-row items-end gap-4">
             <div class="w-full md:w-1/4">
                 <label class="block text-label-sm text-on-surface-variant mb-1">Mulai Tanggal</label>
                 <div class="relative">
@@ -50,7 +50,7 @@
                     Filter
                 </button>
                 @if(request()->has('start_date') || request()->has('end_date') || request()->has('status'))
-                <a href="{{ route('kehadiran') }}" class="px-4 py-2.5 bg-surface text-error rounded-xl font-bold border border-error/20 hover:bg-error-container transition-all flex items-center justify-center">
+                <a href="{{ route('admin.kehadiran') }}" class="px-4 py-2.5 bg-surface text-error rounded-xl font-bold border border-error/20 hover:bg-error-container transition-all flex items-center justify-center">
                     <span class="material-symbols-outlined text-xl">close</span>
                 </a>
                 @endif

@@ -6,7 +6,7 @@
 @section('content')
 
 {{-- Page Header --}}
-<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 fade-in-up mb-6">
+<div class="relative z-40 flex flex-col md:flex-row md:items-center justify-between gap-4 fade-in-up mb-6">
     <div class="flex items-center gap-4">
         <div class="p-3 bg-primary-container rounded-2xl shadow-lg">
             <span class="material-symbols-outlined text-white text-3xl" style="font-variation-settings: 'FILL' 1;">dashboard</span>
@@ -16,14 +16,51 @@
             <p class="text-sm text-on-surface-variant">Assalamu'alaikum, {{ explode(' ', auth()->user()->name)[0] }}. Mari pantau perkembangan pesantren hari ini.</p>
         </div>
     </div>
-    <div class="flex items-center gap-4 bg-white/60 backdrop-blur-md px-5 py-2.5 rounded-xl border border-outline-variant/30 text-right shadow-sm">
-        <a href="{{ route('laporan.pdf') }}" class="flex items-center gap-2 bg-error text-white px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-error/90 transition-colors shadow-sm" title="Download Raport PDF">
-            <span class="material-symbols-outlined text-[16px]">picture_as_pdf</span> PDF
-        </a>
-        <a href="{{ route('laporan.md') }}" class="flex items-center gap-2 bg-primary text-white px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-primary/90 transition-colors shadow-sm" title="Download Markdown">
-            <span class="material-symbols-outlined text-[16px]">description</span> MD
-        </a>
-        <div class="border-l border-outline-variant/40 h-8 ml-2 mr-2"></div>
+    <div class="relative z-40 flex items-center gap-4 bg-white/60 backdrop-blur-md px-5 py-2.5 rounded-xl border border-outline-variant/30 text-right shadow-sm">
+        <div class="relative text-left" id="pdf-dropdown-wrapper">
+            <button type="button" id="btn-cetak-pdf-menu"
+                onclick="document.getElementById('pdf-dropdown-menu').classList.toggle('hidden')"
+                class="flex items-center gap-2 bg-rose-600 hover:bg-rose-700 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all shadow-sm active:scale-95"
+                title="Download Laporan Rekapitulasi PDF">
+                <span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+                <span>Cetak PDF</span>
+                <span class="material-symbols-outlined text-[16px]">expand_more</span>
+            </button>
+            <div id="pdf-dropdown-menu"
+                class="hidden absolute right-0 top-full mt-2 w-60 bg-white opacity-100 rounded-2xl shadow-2xl border border-outline-variant/30 py-2 z-[100] text-left">
+                <div class="px-4 py-1.5 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest border-b border-outline-variant/20 mb-1">
+                    Pilih Periode Laporan
+                </div>
+                <a href="{{ route('admin.laporan.pdf', ['periode' => 'minggu']) }}"
+                    onclick="document.getElementById('pdf-dropdown-menu').classList.add('hidden')"
+                    class="flex items-center gap-3 px-4 py-2.5 text-xs hover:bg-rose-50/80 transition-colors">
+                    <span class="material-symbols-outlined text-[18px] text-rose-600">date_range</span>
+                    <div>
+                        <div class="font-bold text-on-surface">Per Minggu</div>
+                        <div class="text-[10px] text-on-surface-variant">Rekap pekan ini (Senin – Hari ini)</div>
+                    </div>
+                </a>
+                <a href="{{ route('admin.laporan.pdf', ['periode' => 'bulan']) }}"
+                    onclick="document.getElementById('pdf-dropdown-menu').classList.add('hidden')"
+                    class="flex items-center gap-3 px-4 py-2.5 text-xs hover:bg-rose-50/80 transition-colors">
+                    <span class="material-symbols-outlined text-[18px] text-rose-600">calendar_month</span>
+                    <div>
+                        <div class="font-bold text-on-surface">Per Bulan</div>
+                        <div class="text-[10px] text-on-surface-variant">Rekap bulan berjalan</div>
+                    </div>
+                </a>
+                <a href="{{ route('admin.laporan.pdf', ['periode' => 'semester']) }}"
+                    onclick="document.getElementById('pdf-dropdown-menu').classList.add('hidden')"
+                    class="flex items-center gap-3 px-4 py-2.5 text-xs hover:bg-rose-50/80 transition-colors">
+                    <span class="material-symbols-outlined text-[18px] text-rose-600">school</span>
+                    <div>
+                        <div class="font-bold text-on-surface">Per Semester</div>
+                        <div class="text-[10px] text-on-surface-variant">Rekap 1 semester penuh</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="border-l border-outline-variant/40 h-8 ml-1 mr-1"></div>
         <div>
             <div class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">{{ now()->locale('id')->isoFormat('dddd') }}</div>
             <div class="text-sm font-bold text-primary">{{ now()->locale('id')->isoFormat('D MMMM YYYY') }}</div>
@@ -37,10 +74,10 @@
         $stats = [
             ['icon' => 'group',             'label' => 'Total Santri',    'value' => number_format($totalSantri, 0, ',', '.'), 'color' => 'primary',    'link' => '#'],
             ['icon' => 'check_circle',      'label' => 'Hadir Hari Ini',  'value' => $hadirHariIni . '%',                      'color' => 'secondary',  'link' => '#modal-absensi', 'is_modal' => true],
-            ['icon' => 'menu_book',         'label' => 'Setoran Hafalan', 'value' => number_format($setoranHariIni, 0, ',', '.'), 'color' => 'yellow-600', 'link' => route('tahfizh')],
-            ['icon' => 'exit_to_app',       'label' => 'Santri Izin',     'value' => $santriIzin,                              'color' => 'orange-600', 'link' => route('perizinan')],
-            ['icon' => 'medical_services',  'label' => 'Santri Sakit',    'value' => $santriSakit,                             'color' => 'error',      'link' => route('kesehatan')],
-            ['icon' => 'payments',          'label' => 'Tagihan Pending', 'value' => $tagihanPending,                          'color' => 'purple-600', 'link' => route('keuangan')],
+            ['icon' => 'menu_book',         'label' => 'Setoran Hafalan', 'value' => number_format($setoranHariIni, 0, ',', '.'), 'color' => 'yellow-600', 'link' => route('admin.tahfizh')],
+            ['icon' => 'exit_to_app',       'label' => 'Santri Izin',     'value' => $santriIzin,                              'color' => 'orange-600', 'link' => route('admin.perizinan')],
+            ['icon' => 'medical_services',  'label' => 'Santri Sakit',    'value' => $santriSakit,                             'color' => 'error',      'link' => route('admin.kesehatan')],
+            ['icon' => 'payments',          'label' => 'Tagihan Pending', 'value' => $tagihanPending,                          'color' => 'purple-600', 'link' => route('admin.keuangan')],
         ];
         $bgColors = [
             'primary'    => 'bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white',
@@ -92,7 +129,7 @@
                     <button id="btnPekanan"
                         class="px-4 py-1.5 bg-white shadow-sm rounded-md text-xs font-bold text-primary transition-all">PEKANAN</button>
                 </div>
-                <a href="{{ route('dashboard.export-pdf') }}" target="_blank" class="flex items-center gap-2 px-4 py-1.5 bg-primary/10 text-primary hover:bg-primary hover:text-white transition-colors shadow-sm rounded-md text-xs font-bold">
+                <a href="{{ route('admin.dashboard.export-pdf') }}" target="_blank" class="flex items-center gap-2 px-4 py-1.5 bg-primary/10 text-primary hover:bg-primary hover:text-white transition-colors shadow-sm rounded-md text-xs font-bold">
                     <span class="material-symbols-outlined text-[16px]">picture_as_pdf</span> EXPORT PDF
                 </a>
             </div>
@@ -111,7 +148,7 @@
                     <h3 class="text-xl font-bold text-on-surface">Setoran Harian</h3>
                     <p class="text-sm text-on-surface-variant">Statistik harian selama satu minggu terakhir</p>
                 </div>
-                <a href="{{ route('dashboard.export-pdf') }}" target="_blank" class="flex items-center gap-2 px-4 py-1.5 bg-primary/10 text-primary hover:bg-primary hover:text-white transition-colors shadow-sm rounded-md text-xs font-bold">
+                <a href="{{ route('admin.dashboard.export-pdf') }}" target="_blank" class="flex items-center gap-2 px-4 py-1.5 bg-primary/10 text-primary hover:bg-primary hover:text-white transition-colors shadow-sm rounded-md text-xs font-bold">
                     <span class="material-symbols-outlined text-[16px]">picture_as_pdf</span> EXPORT PDF
                 </a>
             </div>
@@ -132,7 +169,7 @@
             <!-- Header -->
             <div class="flex items-center justify-between mb-6">
                 <h3 class="text-xs font-bold text-on-surface-variant uppercase tracking-widest">Aktivitas Terbaru</h3>
-                <a href="{{ route('aktivitas') }}" class="text-[10px] font-bold text-primary hover:underline uppercase tracking-wider">Lihat Semua</a>
+                <a href="{{ route('admin.aktivitas') }}" class="text-[10px] font-bold text-primary hover:underline uppercase tracking-wider">Lihat Semua</a>
             </div>
             <div class="space-y-5">
                 @forelse($activities as $act)
@@ -186,7 +223,7 @@
             <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">emergency</span>
             Perhatian: Santri Sakit / Dirawat Hari Ini
         </h2>
-        <a href="{{ route('kesehatan') }}" class="text-xs font-bold text-error hover:underline flex items-center gap-1">
+        <a href="{{ route('admin.kesehatan') }}" class="text-xs font-bold text-error hover:underline flex items-center gap-1">
             Lihat Modul Kesehatan <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
         </a>
     </div>
@@ -214,7 +251,7 @@
         $actions = [
             ['icon'=>'person_add',  'label'=>'TAMBAH SANTRI',  'gradient'=>'from-primary to-green-600',           'href'=> '#modal-tambah-santri',   'modal' => true],
             ['icon'=>'badge',       'label'=>'TAMBAH PENGURUS','gradient'=>'from-blue-600 to-indigo-600',         'href'=> '#modal-tambah-pengurus', 'modal' => true],
-            ['icon'=>'edit_note',   'label'=>'INPUT SETORAN',  'gradient'=>'from-yellow-600 to-orange-600',       'href'=> route('tahfizh'),         'modal' => false],
+            ['icon'=>'edit_note',   'label'=>'INPUT SETORAN',  'gradient'=>'from-yellow-600 to-orange-600',       'href'=> route('admin.tahfizh'),         'modal' => false],
             ['icon'=>'description', 'label'=>'CETAK LAPORAN',  'gradient'=>'from-purple-600 to-purple-800',       'href'=> '#modal-cetak-laporan',  'modal' => true],
         ];
     @endphp
@@ -357,7 +394,7 @@
                 <span class="material-symbols-outlined">close</span>
             </button>
         </div>
-        <form method="POST" action="{{ route('santri.store') }}" class="p-8 space-y-4">
+        <form method="POST" action="{{ route('admin.santri.store') }}" class="p-8 space-y-4">
             @csrf
             <div class="grid grid-cols-2 gap-4">
                 <div class="col-span-2">
@@ -439,7 +476,7 @@
                 <span class="material-symbols-outlined">close</span>
             </button>
         </div>
-        <form method="POST" action="{{ route('users.store') }}" class="p-8 space-y-4 max-h-[80vh] overflow-y-auto">
+        <form method="POST" action="{{ route('admin.users.store') }}" class="p-8 space-y-4 max-h-[80vh] overflow-y-auto">
             @csrf
             <div>
                 <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Nama Lengkap</label>
@@ -596,6 +633,15 @@
             modal.addEventListener('click', function(e) {
                 if (e.target === this) this.classList.add('hidden');
             });
+        }
+    });
+
+    // Tutup dropdown Cetak PDF saat klik di luar
+    document.addEventListener('click', function(e) {
+        const wrapper = document.getElementById('pdf-dropdown-wrapper');
+        const menu = document.getElementById('pdf-dropdown-menu');
+        if (wrapper && menu && !wrapper.contains(e.target)) {
+            menu.classList.add('hidden');
         }
     });
 </script>

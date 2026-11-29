@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<style>
+    @page { margin: 70px 60px 70px 60px; }
+    body { font-family: DejaVu Sans, sans-serif; font-size: 11px; color: #1f2937; line-height: 1.55; }
+    h1 { font-size: 20px; color: #064e3b; margin: 0 0 6px 0; }
+    h2 { font-size: 15px; color: #064e3b; border-bottom: 2px solid #064e3b; padding-bottom: 4px; margin: 22px 0 10px 0; }
+    h3 { font-size: 12px; color: #065f46; margin: 14px 0 5px 0; }
+    p { margin: 4px 0 8px 0; text-align: justify; }
+    ul, ol { margin: 4px 0 8px 18px; padding: 0; }
+    li { margin-bottom: 3px; }
+    table { width: 100%; border-collapse: collapse; margin: 6px 0 12px 0; }
+    th { background: #064e3b; color: #fff; font-size: 10px; padding: 5px; border: 1px solid #064e3b; text-align: left; }
+    td { padding: 5px; border: 1px solid #cbd5e1; font-size: 10px; vertical-align: top; }
+    tr.alt td { background: #f1f5f9; }
+    .center { text-align: center; }
+    .cover { text-align: center; padding-top: 150px; }
+    .cover .sub { font-size: 13px; color: #374151; margin-top: 8px; }
+    .cover .meta { margin-top: 90px; font-size: 12px; }
+    .cover .meta td { border: none; font-size: 12px; padding: 3px 6px; }
+    .box { border: 1px solid #94a3b8; background: #f8fafc; padding: 8px 10px; margin: 6px 0 10px 0; }
+    .flow td { border: none; text-align: center; padding: 0; }
+    .step { background: #ecfdf5; border: 1.5px solid #059669; padding: 6px 4px; font-weight: bold; font-size: 10px; }
+    .arrow { font-size: 16px; color: #059669; font-weight: bold; }
+    .pb { page-break-before: always; }
+    .small { font-size: 9px; color: #6b7280; }
+    code { font-family: DejaVu Sans Mono, monospace; font-size: 9.5px; background: #f1f5f9; padding: 1px 3px; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+    <div style="font-size:12px; letter-spacing:2px; color:#6b7280;">LAPORAN TUGAS INDIVIDU - REKAYASA PERANGKAT LUNAK</div>
+    <h1 style="font-size:26px; margin-top:30px;">Penyusunan Laporan Berbasis SDLC</h1>
+    <div class="sub">SUNTRI - Sistem Informasi Manajemen Pesantren<br>dengan Sistem Pendukung Keputusan Santri Teladan (Metode SAW)</div>
+
+    <table class="meta" style="width:60%; margin:90px auto 0 auto;">
+        <tr><td style="width:35%;">Nama</td><td>: Faiz</td></tr>
+        <tr><td>NIM</td><td>: 2411070020</td></tr>
+        <tr><td>Kelas</td><td>: IT-7 Sabtu</td></tr>
+        <tr><td>Mata Kuliah</td><td>: Rekayasa Perangkat Lunak</td></tr>
+        <tr><td>Tanggal</td><td>: 14 November 2026</td></tr>
+    </table>
+</div>
+
+<!-- ============ DAFTAR ISI ============ -->
+<div class="pb"></div>
+<h2>Daftar Isi</h2>
+<ol>
+    <li>Pendahuluan</li>
+    <li>Model SDLC yang Digunakan</li>
+    <li>Fase 1 - Perencanaan (Planning)</li>
+    <li>Fase 2 - Analisis Kebutuhan (Requirement Analysis)</li>
+    <li>Fase 3 - Perancangan (Design)</li>
+    <li>Fase 4 - Implementasi (Development)</li>
+    <li>Fase 5 - Pengujian (Testing)</li>
+    <li>Fase 6 - Penerapan (Deployment)</li>
+    <li>Fase 7 - Pemeliharaan (Maintenance)</li>
+    <li>Kesimpulan</li>
+</ol>
+
+<!-- ============ 1. PENDAHULUAN ============ -->
+<h2>1. Pendahuluan</h2>
+<h3>1.1 Latar Belakang</h3>
+<p>Pengelolaan data pesantren seperti biodata santri, setoran hafalan Al-Qur'an, kehadiran, nilai akademik, dan laporan guru sering dilakukan secara manual atau terpisah-pisah. Hal ini menyulitkan pimpinan dalam memantau perkembangan santri dan menentukan santri teladan secara objektif. SUNTRI dibangun untuk mengintegrasikan seluruh data tersebut dalam satu sistem berbasis web, dilengkapi Sistem Pendukung Keputusan (SPK) dengan metode <i>Simple Additive Weighting</i> (SAW).</p>
+
+<h3>1.2 Tujuan</h3>
+<ul>
+    <li>Menyediakan sistem terpusat untuk data santri, tahfizh, kehadiran, dan akademik.</li>
+    <li>Menyediakan penentuan Santri Teladan yang objektif berdasarkan 7 kriteria berbobot.</li>
+    <li>Menyediakan laporan rekapitulasi PDF per minggu, bulan, dan semester.</li>
+    <li>Membatasi akses pengguna berdasarkan peran (Admin, Mudir, Musyrif, Guru, Bendahara, Wali Santri).</li>
+</ul>
+
+<h3>1.3 Teknologi</h3>
+<table>
+    <tr><th style="width:30%;">Komponen</th><th>Teknologi</th></tr>
+    <tr><td>Framework Backend</td><td>Laravel (PHP)</td></tr>
+    <tr class="alt"><td>Basis Data</td><td>MySQL (LAMPP)</td></tr>
+    <tr><td>Antarmuka</td><td>Blade Template, Tailwind CSS, Chart.js</td></tr>
+    <tr class="alt"><td>Cetak Dokumen</td><td>barryvdh/laravel-dompdf</td></tr>
+    <tr><td>Keamanan Akses</td><td>Middleware <code>EnsureRole</code> (berbasis <code>role_id</code>)</td></tr>
+</table>
+
+<!-- ============ 2. MODEL SDLC ============ -->
+<h2>2. Model SDLC yang Digunakan</h2>
+<p>Pengembangan SUNTRI mengikuti pendekatan <b>Waterfall</b> dengan iterasi perbaikan pada tahap akhir. Setiap fase dikerjakan berurutan: perencanaan, analisis, perancangan, implementasi, pengujian, penerapan, dan pemeliharaan.</p>
+
+<table class="flow" style="margin:10px 0 14px 0;">
+    <tr>
+        <td><div class="step">1. Planning</div></td><td class="arrow">&rarr;</td>
+        <td><div class="step">2. Analysis</div></td><td class="arrow">&rarr;</td>
+        <td><div class="step">3. Design</div></td><td class="arrow">&rarr;</td>
+        <td><div class="step">4. Development</div></td>
+    </tr>
+</table>
+<table class="flow" style="margin:0 0 10px 0;">
+    <tr>
+        <td style="width:25%;"><div class="step">5. Testing</div></td><td class="arrow">&rarr;</td>
+        <td style="width:25%;"><div class="step">6. Deployment</div></td><td class="arrow">&rarr;</td>
+        <td style="width:25%;"><div class="step">7. Maintenance</div></td>
+    </tr>
+</table>
+
+<!-- ============ 3. PLANNING ============ -->
+<h2>3. Fase 1 - Perencanaan (Planning)</h2>
+<h3>3.1 Identifikasi Masalah</h3>
+<ul>
+    <li>Data santri, setoran, dan kehadiran tersebar dan sulit direkap.</li>
+    <li>Pemilihan santri teladan bersifat subjektif tanpa metode yang terukur.</li>
+    <li>Pembuatan laporan untuk pimpinan dan wali memakan waktu.</li>
+</ul>
+<h3>3.2 Ruang Lingkup</h3>
+<p>Sistem mencakup 7 modul utama: (1) Autentikasi, (2) Master Data Santri &amp; Halaqoh, (3) Pencatatan Setoran Tahfizh, (4) Presensi Kehadiran &amp; Kedisiplinan, (5) Konfigurasi Pembobotan 7 Kriteria SAW, (6) Mesin Perhitungan &amp; Leaderboard SPK, dan (7) Cetak Laporan PDF.</p>
+<h3>3.3 Kelayakan</h3>
+<table>
+    <tr><th style="width:25%;">Aspek</th><th>Penilaian</th></tr>
+    <tr><td>Teknis</td><td>Layak. Menggunakan teknologi open source (Laravel, MySQL) yang tersedia di LAMPP.</td></tr>
+    <tr class="alt"><td>Operasional</td><td>Layak. Antarmuka berbasis web dan dapat diakses oleh seluruh peran pengguna.</td></tr>
+    <tr><td>Ekonomi</td><td>Layak. Tidak membutuhkan biaya lisensi perangkat lunak.</td></tr>
+</table>
+
+<!-- ============ 4. ANALYSIS ============ -->
+<h2>4. Fase 2 - Analisis Kebutuhan (Requirement Analysis)</h2>
+<h3>4.1 Aktor Sistem</h3>
+<table>
+    <tr><th style="width:22%;">Aktor</th><th>Peran</th></tr>
+    <tr><td>Admin</td><td>Mengelola master data, bobot kriteria SAW, penilaian SPK, dan mencetak laporan.</td></tr>
+    <tr class="alt"><td>Musyrif</td><td>Mencatat setoran hafalan dan presensi santri binaan.</td></tr>
+    <tr><td>Guru</td><td>Menginput nilai akademik dan laporan mengajar.</td></tr>
+    <tr class="alt"><td>Mudir</td><td>Memantau dashboard eksekutif, leaderboard, dan laporan.</td></tr>
+    <tr><td>Wali Santri</td><td>Memantau progres hafalan, kehadiran, dan nilai santri.</td></tr>
+</table>
+
+<h3>4.2 Kebutuhan Fungsional</h3>
+<table>
+    <tr><th style="width:10%;">Kode</th><th>Kebutuhan</th></tr>
+    <tr><td>F-01</td><td>Sistem dapat melakukan login dan membatasi akses berdasarkan peran.</td></tr>
+    <tr class="alt"><td>F-02</td><td>Sistem dapat mengelola data santri, kelas, dan kelompok halaqoh.</td></tr>
+    <tr><td>F-03</td><td>Sistem dapat mencatat setoran Ziyadah, Muroja'ah, dan Tasmi' beserta nilai kualitas bacaan.</td></tr>
+    <tr class="alt"><td>F-04</td><td>Sistem dapat mencatat kehadiran harian (hadir, sakit, izin, alpha).</td></tr>
+    <tr><td>F-05</td><td>Sistem dapat mengatur bobot 7 kriteria SAW dan memvalidasi total bobot sama dengan 100%.</td></tr>
+    <tr class="alt"><td>F-06</td><td>Sistem dapat menghitung nilai preferensi SAW dan menampilkan leaderboard santri.</td></tr>
+    <tr><td>F-07</td><td>Sistem dapat mencetak laporan rekapitulasi PDF per minggu, bulan, atau semester.</td></tr>
+</table>
+
+<h3>4.3 Kebutuhan Non-Fungsional</h3>
+<ul>
+    <li><b>Keamanan:</b> kata sandi terenkripsi, akses halaman dibatasi middleware peran (kode 403 bila tidak berhak).</li>
+    <li><b>Usability:</b> tampilan responsif dan mudah digunakan.</li>
+    <li><b>Integritas data:</b> relasi antar tabel dijaga dengan foreign key.</li>
+</ul>
+
+<h3>4.4 Kriteria SPK (Metode SAW)</h3>
+<table>
+    <tr><th>Kode</th><th>Kriteria</th><th>Sifat</th><th>Bobot Awal</th><th>Sumber Data</th></tr>
+    <tr><td>C1</td><td>Hafalan Baru (Ziyadah)</td><td>Benefit</td><td>20%</td><td>Tabel setoran</td></tr>
+    <tr class="alt"><td>C2</td><td>Pengulangan (Muroja'ah)</td><td>Benefit</td><td>15%</td><td>Tabel setoran</td></tr>
+    <tr><td>C3</td><td>Kualitas Tajwid &amp; Kelancaran</td><td>Benefit</td><td>15%</td><td>Nilai setoran</td></tr>
+    <tr class="alt"><td>C4</td><td>Nilai Akademik / Rapor</td><td>Benefit</td><td>15%</td><td>Tabel nilai_akademik</td></tr>
+    <tr><td>C5</td><td>Prestasi Santri</td><td>Benefit</td><td>10%</td><td>Input admin / tabel prestasi</td></tr>
+    <tr class="alt"><td>C6</td><td>Kehadiran / Absensi</td><td>Benefit</td><td>15%</td><td>Tabel kehadiran</td></tr>
+    <tr><td>C7</td><td>Pelanggaran Kedisiplinan</td><td>Cost</td><td>10%</td><td>Input admin</td></tr>
+</table>
+<p><b>Rumus normalisasi:</b> kriteria Benefit: R = X / Max(X). Kriteria Cost: R = Min(X) / X. <b>Nilai preferensi:</b> V = jumlah dari (bobot x R) untuk seluruh kriteria. Santri dengan nilai V tertinggi berada di peringkat pertama.</p>
+
+<!-- ============ 5. DESIGN ============ -->
+<h2>5. Fase 3 - Perancangan (Design)</h2>
+<h3>5.1 Use Case</h3>
+<table>
+    <tr><th style="width:12%;">ID</th><th style="width:38%;">Use Case</th><th>Aktor</th></tr>
+    <tr><td>UC-01</td><td>Login &amp; Autentikasi Multi-Role</td><td>Semua aktor</td></tr>
+    <tr class="alt"><td>UC-02</td><td>Kelola Master Data Santri &amp; Kelas</td><td>Admin</td></tr>
+    <tr><td>UC-03</td><td>Kelola Kelompok Halaqoh</td><td>Admin</td></tr>
+    <tr class="alt"><td>UC-04</td><td>Catat Setoran Tahfizh</td><td>Musyrif</td></tr>
+    <tr><td>UC-05</td><td>Catat Presensi Kehadiran</td><td>Admin, Musyrif</td></tr>
+    <tr class="alt"><td>UC-06</td><td>Input Nilai Akademik</td><td>Guru</td></tr>
+    <tr><td>UC-07</td><td>Konfigurasi Bobot 7 Kriteria SAW (include: Validasi Total Bobot 100%)</td><td>Admin</td></tr>
+    <tr class="alt"><td>UC-08</td><td>Hitung &amp; Lihat Leaderboard SPK (extend: Input Prestasi C5 &amp; Pelanggaran C7)</td><td>Admin, Mudir</td></tr>
+    <tr><td>UC-09</td><td>Cetak Laporan PDF (minggu / bulan / semester)</td><td>Admin, Musyrif, Mudir</td></tr>
+    <tr class="alt"><td>UC-10</td><td>Pantau Progres Hafalan &amp; Nilai Santri</td><td>Wali Santri</td></tr>
+</table>
+<p class="small">Seluruh use case (UC-02 s/d UC-10) memiliki relasi &lt;&lt;include&gt;&gt; ke UC-01 (Login).</p>
+
+<h3>5.2 Rancangan Basis Data (ERD)</h3>
+<table>
+    <tr><th style="width:20%;">Tabel</th><th style="width:40%;">Atribut Utama</th><th>Relasi</th></tr>
+    <tr><td>roles</td><td>id (PK), name</td><td>1 role : N users</td></tr>
+    <tr class="alt"><td>users</td><td>id (PK), name, email, password, role_id (FK), phone, is_active</td><td>Mengampu halaqoh, mencatat setoran &amp; kehadiran</td></tr>
+    <tr><td>kelas</td><td>id (PK), nama, tingkat, wali_kelas_id (FK), kapasitas</td><td>1 kelas : N santri</td></tr>
+    <tr class="alt"><td>halaqoh</td><td>id (PK), nama, musyrif_id (FK)</td><td>1 halaqoh : N santri</td></tr>
+    <tr><td>santri</td><td>id (PK), user_id (FK), nis, nama, jenis_kelamin, kelas_id (FK), halaqoh_id (FK), status</td><td>Entitas pusat sistem</td></tr>
+    <tr class="alt"><td>wali_santri</td><td>id (PK), user_id (FK), santri_id (FK), nama, hubungan, phone</td><td>N wali : 1 santri</td></tr>
+    <tr><td>hafalan_santri</td><td>id (PK), santri_id (FK), juz_selesai, target_juz, status</td><td>1 santri : 1 ringkasan</td></tr>
+    <tr class="alt"><td>setoran</td><td>id (PK), santri_id (FK), musyrif_id (FK), tanggal, jenis, surah, juz, ayat_dari, ayat_sampai, nilai</td><td>1 santri : N setoran</td></tr>
+    <tr><td>kehadiran</td><td>id (PK), santri_id (FK), tanggal, status, dicatat_oleh (FK)</td><td>1 santri : N kehadiran (unik per tanggal)</td></tr>
+    <tr class="alt"><td>mata_pelajaran</td><td>id (PK), nama, kode, guru_id (FK)</td><td>1 mapel : N nilai</td></tr>
+    <tr><td>nilai_akademik</td><td>id (PK), santri_id (FK), mapel_id (FK), semester, tahun_ajaran, nilai_harian, nilai_uas, nilai_akhir, predikat</td><td>N nilai : 1 santri</td></tr>
+    <tr class="alt"><td>spk_kriterias</td><td>id (PK), kode (unik), nama, bobot, sifat</td><td>Konfigurasi bobot SAW</td></tr>
+    <tr><td>spk_penilaians</td><td>id (PK), santri_id (FK), c1_nilai ... c7_nilai, periode</td><td>1 santri : 1 penilaian manual</td></tr>
+</table>
+
+<h3>5.3 Rancangan Antarmuka</h3>
+<ul>
+    <li><b>Dashboard Utama:</b> kartu statistik (total santri, hadir hari ini, setoran, izin, sakit, tagihan), grafik hafalan, dan tombol Cetak PDF dengan pilihan periode.</li>
+    <li><b>Halaman SPK:</b> panel pengaturan 7 kriteria di kiri, tabel penilaian dan leaderboard santri di kanan.</li>
+    <li><b>Laporan PDF:</b> format A4 landscape, kop pesantren, tabel rekap kehadiran dan setoran per santri.</li>
+</ul>
+
+<!-- ============ 6. IMPLEMENTATION ============ -->
+<h2>6. Fase 4 - Implementasi (Development)</h2>
+<p>Implementasi menggunakan arsitektur MVC Laravel. Struktur utama yang dibangun:</p>
+<table>
+    <tr><th style="width:25%;">Komponen</th><th>Implementasi</th></tr>
+    <tr><td>Migration &amp; Seeder</td><td>Skema tabel dibuat melalui migration; data awal dan data dummy melalui seeder (termasuk <code>UpdateNov2026DummySeeder</code>).</td></tr>
+    <tr class="alt"><td>Model</td><td><code>Santri</code>, <code>Setoran</code>, <code>Kehadiran</code>, <code>NilaiAkademik</code>, <code>Prestasi</code>, <code>SpkKriteria</code>, <code>SpkPenilaian</code>, dll.</td></tr>
+    <tr><td>Controller</td><td><code>SpkController</code> (perhitungan SAW &amp; bobot), <code>ReportController</code> (laporan PDF), <code>DashboardController</code>, <code>SantriController</code>, <code>TahfizhController</code>, <code>AkademikController</code>.</td></tr>
+    <tr class="alt"><td>Middleware</td><td><code>EnsureRole</code> membatasi akses route berdasarkan <code>role_id</code>.</td></tr>
+    <tr><td>View</td><td>Blade template per peran (admin, musyrif, guru, mudir, wali, bendahara) dengan layout terpisah.</td></tr>
+</table>
+
+<h3>6.1 Alur Perhitungan SAW pada SpkController</h3>
+<ol>
+    <li>Memastikan 7 kriteria (C1-C7) tersedia; jika tidak, dibuat otomatis dengan bobot default.</li>
+    <li>Mengumpulkan data mentah tiap santri dari setoran, nilai akademik, prestasi, dan kehadiran.</li>
+    <li>Mencari nilai maksimum (kriteria Benefit) dan minimum (kriteria Cost).</li>
+    <li>Menormalisasi matriks, lalu mengalikan dengan bobot kriteria.</li>
+    <li>Menjumlahkan hasilnya menjadi nilai preferensi V dan mengurutkan dari yang tertinggi.</li>
+</ol>
+
+<h3>6.2 Fitur Cetak PDF per Periode</h3>
+<p><code>ReportController</code> menerima parameter <code>periode</code> dengan nilai <code>minggu</code> (Senin hingga hari ini), <code>bulan</code> (awal bulan hingga hari ini), atau <code>semester</code> (Ganjil: Juli-Desember, Genap: Januari-Juni). Data kehadiran dan setoran difilter sesuai rentang tanggal, lalu dirender menjadi PDF menggunakan DomPDF.</p>
+
+<!-- ============ 7. TESTING ============ -->
+<h2>7. Fase 5 - Pengujian (Testing)</h2>
+<p>Pengujian menggunakan metode <b>Black Box</b> (pengujian fungsional) untuk memastikan masukan dan keluaran sistem sesuai kebutuhan tanpa meninjau kode internal.</p>
+<table>
+    <tr><th style="width:8%;">ID</th><th style="width:15%;">Modul</th><th style="width:27%;">Skenario</th><th style="width:25%;">Masukan</th><th>Hasil yang Diharapkan</th></tr>
+    <tr><td>BB-01</td><td>Autentikasi</td><td>Login kredensial valid</td><td>Email &amp; password benar</td><td>Masuk ke dashboard sesuai peran</td></tr>
+    <tr class="alt"><td>BB-02</td><td>Autentikasi</td><td>Login password salah</td><td>Email valid, password salah</td><td>Login ditolak, muncul pesan error</td></tr>
+    <tr><td>BB-03</td><td>Autentikasi</td><td>Akses halaman peran lain</td><td>Musyrif membuka /admin/spk</td><td>Ditolak (HTTP 403)</td></tr>
+    <tr class="alt"><td>BB-04</td><td>Master Data</td><td>Tambah santri</td><td>NIS unik, nama, kelas, halaqoh</td><td>Data tersimpan dan tampil di daftar</td></tr>
+    <tr><td>BB-05</td><td>Master Data</td><td>NIS duplikat</td><td>NIS yang sudah terdaftar</td><td>Penyimpanan ditolak (validasi unik)</td></tr>
+    <tr class="alt"><td>BB-06</td><td>Tahfizh</td><td>Input setoran</td><td>Santri, tanggal, jenis, juz, surah, nilai</td><td>Tersimpan dan terhitung pada C1/C2/C3</td></tr>
+    <tr><td>BB-07</td><td>Presensi</td><td>Rekam kehadiran</td><td>Tanggal, santri, status</td><td>Tersimpan; persentase C6 terbarui</td></tr>
+    <tr class="alt"><td>BB-08</td><td>SPK</td><td>Input pelanggaran C7</td><td>C7 = 10</td><td>Tersimpan; skor santri menurun (Cost)</td></tr>
+    <tr><td>BB-09</td><td>Pembobotan</td><td>Total bobot tidak 100%</td><td>Total 110%</td><td>Ditolak dengan pesan "Total bobot harus pas 100%"</td></tr>
+    <tr class="alt"><td>BB-10</td><td>Pembobotan</td><td>Total bobot 100%</td><td>Total tepat 100%</td><td>Bobot tersimpan, badge "100% (Valid)"</td></tr>
+    <tr><td>BB-11</td><td>Mesin SPK</td><td>Perhitungan peringkat</td><td>Buka halaman SPK</td><td>Leaderboard terurut dari skor V tertinggi</td></tr>
+    <tr class="alt"><td>BB-12</td><td>Laporan PDF</td><td>Cetak per minggu / bulan / semester</td><td>Pilih periode di menu Cetak PDF</td><td>PDF terunduh dengan rentang tanggal sesuai periode</td></tr>
+</table>
+<p><b>Hasil verifikasi cetak PDF:</b> ketiga periode menghasilkan respons HTTP 200 bertipe <code>application/pdf</code> untuk 18 santri aktif.</p>
+
+<!-- ============ 8. DEPLOYMENT ============ -->
+<h2>8. Fase 6 - Penerapan (Deployment)</h2>
+<ol>
+    <li>Menyiapkan lingkungan LAMPP (Apache, MySQL, PHP) dan Composer.</li>
+    <li>Membuat database <code>suntri</code> pada MySQL dan mengatur <code>.env</code> (<code>DB_CONNECTION=mysql</code>, <code>DB_HOST=127.0.0.1</code>, <code>DB_PORT=3306</code>).</li>
+    <li>Menjalankan <code>composer install</code> untuk memasang dependensi.</li>
+    <li>Menjalankan <code>php artisan migrate</code> untuk membuat tabel.</li>
+    <li>Menjalankan <code>php artisan db:seed</code> untuk mengisi data awal dan data dummy.</li>
+    <li>Menjalankan aplikasi dengan <code>php artisan serve</code> atau melalui virtual host Apache.</li>
+</ol>
+
+<!-- ============ 9. MAINTENANCE ============ -->
+<h2>9. Fase 7 - Pemeliharaan (Maintenance)</h2>
+<table>
+    <tr><th style="width:25%;">Jenis</th><th>Contoh Kegiatan</th></tr>
+    <tr><td>Korektif</td><td>Memperbaiki dropdown Cetak PDF yang tertimpa kartu statistik (pengaturan z-index) dan galat kolom <code>updated_at</code> pada seeder.</td></tr>
+    <tr class="alt"><td>Adaptif</td><td>Penyesuaian basis data ke MySQL LAMPP serta penambahan data dummy hingga tanggal terbaru.</td></tr>
+    <tr><td>Perfektif</td><td>Penambahan fitur pilihan periode laporan (minggu / bulan / semester) pada cetak PDF.</td></tr>
+    <tr class="alt"><td>Preventif</td><td>Pencadangan basis data berkala dan peninjauan bobot kriteria SAW setiap periode penilaian.</td></tr>
+</table>
+
+<!-- ============ 10. KESIMPULAN ============ -->
+<h2>10. Kesimpulan</h2>
+<p>Penyusunan SUNTRI dengan alur SDLC membuat pengembangan berjalan terstruktur, mulai dari identifikasi masalah hingga pemeliharaan. Sistem berhasil mengintegrasikan data santri, tahfizh, kehadiran, dan akademik, serta menyediakan SPK Santri Teladan berbasis metode SAW dengan 7 kriteria berbobot yang dapat dikonfigurasi. Pengujian black box menunjukkan fungsi utama berjalan sesuai kebutuhan. Pengembangan selanjutnya dapat berupa notifikasi otomatis kepada wali santri dan penambahan modul laporan keuangan yang lebih rinci.</p>
+
+</body>
+</html>
+

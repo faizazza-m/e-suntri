@@ -21,7 +21,7 @@ class SantriController extends Controller
 
         Santri::create(array_merge($validated, ['status' => 'aktif']));
 
-        return redirect()->route('pengguna')->with('success', 'Santri berhasil ditambahkan!');
+        return redirect()->route('admin.pengguna')->with('success', 'Santri berhasil ditambahkan!');
     }
 
     public function update(Request $request, $id)
@@ -38,7 +38,7 @@ class SantriController extends Controller
 
         $santri->update($validated);
 
-        return redirect()->route('pengguna')->with('success', 'Data santri berhasil diperbarui!');
+        return redirect()->route('admin.pengguna')->with('success', 'Data santri berhasil diperbarui!');
     }
 
     public function destroy($id)
@@ -46,6 +46,6 @@ class SantriController extends Controller
         $santri = Santri::findOrFail($id);
         $santri->delete();
 
-        return redirect()->route('pengguna')->with('success', 'Data santri berhasil dihapus!');
+        return redirect()->route('admin.pengguna')->with('success', 'Data santri berhasil dihapus!');
     }
 }

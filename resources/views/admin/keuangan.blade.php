@@ -54,7 +54,7 @@
     <section class="col-span-12 lg:col-span-8 space-y-5">
         
         {{-- Filter Bar --}}
-        <form action="{{ route('keuangan') }}" method="GET" class="flex flex-wrap items-center justify-between gap-4 glassmorphism p-4 rounded-xl">
+        <form action="{{ route('admin.keuangan') }}" method="GET" class="flex flex-wrap items-center justify-between gap-4 glassmorphism p-4 rounded-xl">
             <div class="flex items-center gap-4 flex-1 min-w-[260px]">
                 <div class="relative flex-1">
                     <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">filter_list</span>
@@ -258,7 +258,7 @@
                 <span class="material-symbols-outlined">close</span>
             </button>
         </div>
-        <form method="POST" action="{{ route('keuangan.tagihan.store') }}" class="p-8 space-y-4">
+        <form method="POST" action="{{ route('admin.keuangan.tagihan.store') }}" class="p-8 space-y-4">
             @csrf
             <div>
                 <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Jenis Tagihan</label>
@@ -340,7 +340,7 @@
                 <span class="material-symbols-outlined">close</span>
             </button>
         </div>
-        <form method="POST" action="{{ route('keuangan.pembayaran.store') }}" class="p-8 space-y-4">
+        <form method="POST" action="{{ route('admin.keuangan.pembayaran.store') }}" class="p-8 space-y-4">
             @csrf
             <input type="hidden" name="tagihan_id" id="bayar_tagihan_id">
             

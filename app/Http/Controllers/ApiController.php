@@ -48,6 +48,9 @@ class ApiController extends Controller
         }
 
         if (Auth::attempt($credentials)) {
+            // Cegah session fixation: id sesi harus baru setelah login berhasil.
+            $request->session()->regenerate();
+
             $user = Auth::user();
             $roleName = match((int)$user->role_id) {
                 1 => 'Admin',
@@ -55,6 +58,7 @@ class ApiController extends Controller
                 3 => 'Wali',
                 5 => 'Guru',
                 6 => 'Mudir',
+                7 => 'Bendahara',
                 default => 'Wali', // Fallback
             };
 
@@ -171,7 +175,7 @@ class ApiController extends Controller
                 'dateEnd' => $p->tanggal_selesai,
                 'durationDays' => $diff > 0 ? $diff : 1,
                 'reason' => $p->alasan,
-                'contact' => $p->santri->phone ?? '081234567890',
+                'contact' => $p->santri->wali->first()->phone ?? '081234567890',
                 'status' => $statusMap[$p->status] ?? 'Ditinjau',
             ];
         });
@@ -416,7 +420,7 @@ class ApiController extends Controller
         $request->validate([
             'studentName' => 'required',
             'type' => 'required',
-            'surah' => 'required',
+            'surah' => 'required|string|max:80',
             'ayatDari' => 'nullable',
             'ayatSampai' => 'nullable',
             'juz' => 'nullable',
@@ -583,14 +587,18 @@ class ApiController extends Controller
             'teacher' => 'required',
         ]);
 
+        // Catatan: jangan pernah membuat akun User dari endpoint ini. Kolom
+        // musyrif_id pada tabel halaqoh adalah foreign key ke users, tapi
+        // endpoint ini tidak boleh otomatis membuat akun login dengan
+        // password default — itu memberi Jalan masuk dengan password yang
+        // bisa ditebak. Guru yang belum ada harus dibuat lewat modul
+        // Pengguna (Admin\UserController), bukan dari sini.
         $musyrif = User::where('name', $request->input('teacher'))->first();
         if (!$musyrif) {
-            $musyrif = User::create([
-                'name' => $request->input('teacher'),
-                'email' => strtolower(str_replace(' ', '', $request->input('teacher'))) . '@suntri.com',
-                'password' => bcrypt('password123'),
-                'role_id' => 2, // Musyrif
-            ]);
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Guru "' . $request->input('teacher') . '" belum terdaftar. Tambahkan lewat modul Pengguna terlebih dahulu.',
+            ], 422);
         }
 
         $hq = Halaqoh::create([
@@ -612,12 +620,10 @@ class ApiController extends Controller
         if ($hq) {
             $musyrif = User::where('name', $request->input('teacher'))->first();
             if (!$musyrif) {
-                $musyrif = User::create([
-                    'name' => $request->input('teacher'),
-                    'email' => strtolower(str_replace(' ', '', $request->input('teacher'))) . '@suntri.com',
-                    'password' => bcrypt('password123'),
-                    'role_id' => 2,
-                ]);
+                return response()->json([
+                    'status'  => 'error',
+                    'message' => 'Guru "' . $request->input('teacher') . '" belum terdaftar. Tambahkan lewat modul Pengguna terlebih dahulu.',
+                ], 422);
             }
             $hq->nama = $request->input('name');
             $hq->musyrif_id = $musyrif->id;

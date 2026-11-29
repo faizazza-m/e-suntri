@@ -210,7 +210,7 @@
                                         <button onclick="openHalaqohModal({{ $hq->id }}, '{{ addslashes($hq->nama) }}', {{ $hq->musyrif_id ?? 'null' }}, {{ $santriIds }})" class="p-2 rounded-lg bg-surface-container-high text-primary hover:bg-primary hover:text-white transition-colors" title="Edit">
                                             <span class="material-symbols-outlined text-[18px]">edit</span>
                                         </button>
-                                        <form action="{{ route('tahfizh.halaqoh.destroy', $hq->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus halaqoh ini? Semua santri di dalamnya akan dilepas dari halaqoh ini.')" class="inline-block">
+                                        <form action="{{ route('admin.tahfizh.halaqoh.destroy', $hq->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus halaqoh ini? Semua santri di dalamnya akan dilepas dari halaqoh ini.')" class="inline-block">
                                             @csrf @method('DELETE')
                                             <button type="submit" class="p-2 rounded-lg bg-surface-container-high text-error hover:bg-error hover:text-white transition-colors" title="Hapus">
                                                 <span class="material-symbols-outlined text-[18px]">delete</span>
@@ -325,7 +325,7 @@
                 <span class="material-symbols-outlined">close</span>
             </button>
         </div>
-        <form method="POST" action="{{ route('tahfizh.setoran.store') }}" class="p-8 space-y-5" id="setoranForm">
+        <form method="POST" action="{{ route('admin.tahfizh.setoran.store') }}" class="p-8 space-y-5" id="setoranForm">
             @csrf
             <div class="space-y-1">
                 <label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Nama Santri</label>
@@ -442,7 +442,7 @@
             </button>
         </div>
         
-        <form method="POST" action="{{ route('tahfizh.halaqoh.store') }}" id="halaqohForm" class="flex flex-col overflow-hidden min-h-0 h-full">
+        <form method="POST" action="{{ route('admin.tahfizh.halaqoh.store') }}" id="halaqohForm" class="flex flex-col overflow-hidden min-h-0 h-full">
             @csrf
             <input type="hidden" name="_method" id="halaqohMethod" value="POST">
             

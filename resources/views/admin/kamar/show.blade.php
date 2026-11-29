@@ -6,7 +6,7 @@
 @section('content')
 <div class="mb-6 flex justify-between items-center fade-in-up">
     <div>
-        <a href="{{ route('kamar') }}" class="text-sm font-bold text-primary hover:underline mb-1 inline-flex items-center gap-1">
+        <a href="{{ route('admin.kamar') }}" class="text-sm font-bold text-primary hover:underline mb-1 inline-flex items-center gap-1">
             <span class="material-symbols-outlined text-[16px]">arrow_back</span> Kembali ke Daftar Kamar
         </a>
         <h2 class="text-2xl font-black text-on-surface">Kamar {{ $kamar->nama }}</h2>
@@ -38,7 +38,7 @@
         <div class="bg-surface rounded-2xl p-6 shadow-sm border border-outline-variant/30">
             <h3 class="text-sm font-bold text-on-surface uppercase tracking-widest mb-4">Tambahkan Penghuni</h3>
             
-            <form method="POST" action="{{ route('kamar.santri.add', $kamar->id) }}">
+            <form method="POST" action="{{ route('admin.kamar.santri.add', $kamar->id) }}">
                 @csrf
                 <div class="mb-4">
                     <label class="block text-xs font-bold text-on-surface-variant mb-2">Pilih Santri (Tanpa Kamar)</label>
@@ -80,7 +80,7 @@
                             <p class="text-xs text-on-surface-variant">NIS: {{ $penghuni->santri->nis }} • Masuk: {{ \Carbon\Carbon::parse($penghuni->tanggal_masuk)->format('d M Y') }}</p>
                         </div>
                     </div>
-                    <form action="{{ route('kamar.santri.remove', [$kamar->id, $penghuni->id]) }}" method="POST" onsubmit="return confirm('Keluarkan santri dari kamar ini?');">
+                    <form action="{{ route('admin.kamar.santri.remove', [$kamar->id, $penghuni->id]) }}" method="POST" onsubmit="return confirm('Keluarkan santri dari kamar ini?');">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="w-8 h-8 rounded-lg flex items-center justify-center text-error hover:bg-error/10 transition-colors" title="Keluarkan">

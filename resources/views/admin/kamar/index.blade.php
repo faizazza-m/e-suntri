@@ -47,7 +47,7 @@
             </div>
         </div>
         <div class="mt-6">
-            <a href="{{ route('kamar.show', $kamar->id) }}" class="w-full py-2.5 bg-surface-container hover:bg-primary/10 text-primary font-bold text-sm text-center rounded-xl transition-colors inline-block">
+            <a href="{{ route('admin.kamar.show', $kamar->id) }}" class="w-full py-2.5 bg-surface-container hover:bg-primary/10 text-primary font-bold text-sm text-center rounded-xl transition-colors inline-block">
                 Kelola Penghuni
             </a>
         </div>
@@ -73,7 +73,7 @@
                 <span class="material-symbols-outlined">close</span>
             </button>
         </div>
-        <form method="POST" action="{{ route('kamar.store') }}" class="p-6 space-y-4">
+        <form method="POST" action="{{ route('admin.kamar.store') }}" class="p-6 space-y-4">
             @csrf
             <div>
                 <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Nama Kamar</label>

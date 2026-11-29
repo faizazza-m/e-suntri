@@ -39,7 +39,7 @@ class WaliController extends Controller
         foreach ($santris as $s) {
             // Tagihan
             $totalTagihan = \App\Models\Tagihan::where('santri_id', $s->id)
-                ->where('status', 'belum_lunas')
+                ->where('status', 'belum')
                 ->sum('nominal');
 
             // Hafalan
@@ -107,7 +107,7 @@ class WaliController extends Controller
 
             $latestTagihans = \App\Models\Tagihan::with('jenisTagihan')
                 ->where('santri_id', $activeSantri->id)
-                ->where('status', 'belum_lunas')
+                ->where('status', 'belum')
                 ->orderBy('created_at', 'desc')
                 ->take(1)->get()->map(function($item) {
                     return [
@@ -293,8 +293,17 @@ class WaliController extends Controller
         $wali = WaliSantri::where('user_id', Auth::id())->first();
         if (!$wali) abort(403, 'Akses ditolak.');
 
+        return view('wali.chat', ['contacts' => $this->chatContactsFor($wali)]);
+    }
+
+    /**
+     * Daftar user yang sah sebagai kontak chat untuk wali ini:
+     * musyrif halaqoh anaknya, wali kelas anaknya, dan admin utama.
+     */
+    private function chatContactsFor($wali)
+    {
         $activeSantri = Santri::with(['halaqoh', 'kelas'])->where('id', $wali->santri_id)->first();
-        
+
         if (!$activeSantri) {
             abort(404, 'Data Santri tidak ditemukan.');
         }
@@ -344,12 +353,27 @@ class WaliController extends Controller
             ];
         }
 
-        return view('wali.chat', compact('contacts'));
+        return $contacts;
     }
 
     public function chatRoom($user_id)
     {
-        $contact = \App\Models\User::findOrFail($user_id);
+        // Hanya buka room dengan kontak yang memang terhubung ke wali ini
+        // (musyrif halaqoh / wali kelas / admin). Tanpa validasi ini, wali
+        // bisa menebak user_id dan membuka room dengan user mana pun.
+        $wali = WaliSantri::where('user_id', Auth::id())->first();
+        if (!$wali) abort(403, 'Akses ditolak.');
+
+        $contact = null;
+        foreach ($this->chatContactsFor($wali) as $c) {
+            if ((int) $c['id'] === (int) $user_id) {
+                $contact = \App\Models\User::find($user_id);
+                break;
+            }
+        }
+
+        if (! $contact) abort(403, 'Kontak ini tidak terhubung dengan Anda.');
+
         return view('wali.chat_room', compact('contact'));
     }
 
@@ -367,7 +391,7 @@ class WaliController extends Controller
         // 1. Tagihan Belum Lunas
         $tagihanBelumLunas = \App\Models\Tagihan::with('jenis')
             ->where('santri_id', $activeSantri->id)
-            ->where('status', 'belum_lunas')
+            ->where('status', 'belum')
             ->orderBy('jatuh_tempo', 'asc')
             ->get();
 

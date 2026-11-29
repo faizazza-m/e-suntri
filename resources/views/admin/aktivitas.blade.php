@@ -17,7 +17,7 @@
         </div>
     </div>
     <div class="flex gap-2">
-        <a href="{{ route('dashboard') }}" class="px-4 py-2 rounded-lg bg-surface-container text-on-surface text-sm font-bold flex items-center gap-2 hover:bg-surface-container-high transition-colors border border-outline-variant/30">
+        <a href="{{ route('admin.dashboard') }}" class="px-4 py-2 rounded-lg bg-surface-container text-on-surface text-sm font-bold flex items-center gap-2 hover:bg-surface-container-high transition-colors border border-outline-variant/30">
             <span class="material-symbols-outlined text-sm">arrow_back</span> Kembali ke Dashboard
         </a>
     </div>

@@ -96,7 +96,7 @@ class AkademikController extends Controller
             \App\Models\Santri::whereIn('id', $validated['santri_ids'])->update(['kelas_id' => $kelas->id]);
         }
 
-        return redirect()->route('akademik')->with('success', 'Kelas berhasil ditambahkan!');
+        return redirect()->route('admin.akademik')->with('success', 'Kelas berhasil ditambahkan!');
     }
 
     public function storeJadwal(Request $request)
@@ -112,7 +112,7 @@ class AkademikController extends Controller
 
         JadwalPelajaran::create($validated);
 
-        return redirect()->route('akademik')->with('success', 'Jadwal pelajaran berhasil ditambahkan!');
+        return redirect()->route('admin.akademik')->with('success', 'Jadwal pelajaran berhasil ditambahkan!');
     }
 
     public function updateJadwal(Request $request, $id)
@@ -129,7 +129,7 @@ class AkademikController extends Controller
 
         $jadwal->update($validated);
 
-        return redirect()->route('akademik')->with('success', 'Jadwal pelajaran berhasil diperbarui!');
+        return redirect()->route('admin.akademik')->with('success', 'Jadwal pelajaran berhasil diperbarui!');
     }
 
     public function updateKelas(Request $request, $id)
@@ -159,7 +159,7 @@ class AkademikController extends Controller
             \App\Models\Santri::whereIn('id', $validated['santri_ids'])->update(['kelas_id' => $kelas->id]);
         }
 
-        return redirect()->route('akademik')->with('success', 'Data kelas berhasil diperbarui!');
+        return redirect()->route('admin.akademik')->with('success', 'Data kelas berhasil diperbarui!');
     }
 
     public function destroyKelas($id)
@@ -167,7 +167,7 @@ class AkademikController extends Controller
         $kelas = Kelas::findOrFail($id);
         $kelas->delete();
 
-        return redirect()->route('akademik')->with('success', 'Kelas berhasil dihapus!');
+        return redirect()->route('admin.akademik')->with('success', 'Kelas berhasil dihapus!');
     }
 
     public function destroyJadwal($id)
@@ -175,7 +175,7 @@ class AkademikController extends Controller
         $jadwal = JadwalPelajaran::findOrFail($id);
         $jadwal->delete();
 
-        return redirect()->route('akademik')->with('success', 'Jadwal berhasil dihapus!');
+        return redirect()->route('admin.akademik')->with('success', 'Jadwal berhasil dihapus!');
     }
 
     // ── MATA PELAJARAN (MAPEL) CRUD ─────────────────────────────────────
@@ -196,7 +196,7 @@ class AkademikController extends Controller
         ]);
 
         MataPelajaran::create($validated);
-        return redirect()->route('akademik.mapel')->with('success', 'Mata Pelajaran berhasil ditambahkan!');
+        return redirect()->route('admin.akademik.mapel')->with('success', 'Mata Pelajaran berhasil ditambahkan!');
     }
 
     public function mapelUpdate(Request $request, $id)
@@ -209,14 +209,14 @@ class AkademikController extends Controller
         ]);
 
         $mapel->update($validated);
-        return redirect()->route('akademik.mapel')->with('success', 'Mata Pelajaran berhasil diperbarui!');
+        return redirect()->route('admin.akademik.mapel')->with('success', 'Mata Pelajaran berhasil diperbarui!');
     }
 
     public function mapelDestroy($id)
     {
         $mapel = MataPelajaran::findOrFail($id);
         $mapel->delete();
-        return redirect()->route('akademik.mapel')->with('success', 'Mata Pelajaran berhasil dihapus!');
+        return redirect()->route('admin.akademik.mapel')->with('success', 'Mata Pelajaran berhasil dihapus!');
     }
 
     // ── DATA NILAI CRUD ──────────────────────────────────────────────────
@@ -263,7 +263,7 @@ class AkademikController extends Controller
         $validated['predikat'] = $calc['predikat'];
 
         NilaiAkademik::create($validated);
-        return redirect()->route('akademik.nilai')->with('success', 'Data Nilai berhasil disimpan!');
+        return redirect()->route('admin.akademik.nilai')->with('success', 'Data Nilai berhasil disimpan!');
     }
 
     public function nilaiUpdate(Request $request, $id)
@@ -287,14 +287,14 @@ class AkademikController extends Controller
         $validated['predikat'] = $calc['predikat'];
 
         $nilai->update($validated);
-        return redirect()->route('akademik.nilai')->with('success', 'Data Nilai berhasil diperbarui!');
+        return redirect()->route('admin.akademik.nilai')->with('success', 'Data Nilai berhasil diperbarui!');
     }
 
     public function nilaiDestroy($id)
     {
         $nilai = NilaiAkademik::findOrFail($id);
         $nilai->delete();
-        return redirect()->route('akademik.nilai')->with('success', 'Data Nilai berhasil dihapus!');
+        return redirect()->route('admin.akademik.nilai')->with('success', 'Data Nilai berhasil dihapus!');
     }
 
     // ── UJIAN & TUGAS ────────────────────────────────────────────────────
@@ -321,14 +321,14 @@ class AkademikController extends Controller
         ]);
 
         Ujian::create($validated);
-        return redirect()->route('akademik.ujian')->with('success', 'Jadwal berhasil ditambahkan!');
+        return redirect()->route('admin.akademik.ujian')->with('success', 'Jadwal berhasil ditambahkan!');
     }
 
     public function ujianDestroy($id)
     {
         $ujian = Ujian::findOrFail($id);
         $ujian->delete();
-        return redirect()->route('akademik.ujian')->with('success', 'Jadwal berhasil dihapus!');
+        return redirect()->route('admin.akademik.ujian')->with('success', 'Jadwal berhasil dihapus!');
     }
 
     // ── RAPORT ───────────────────────────────────────────────────────────

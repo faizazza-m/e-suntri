@@ -39,8 +39,8 @@ class AktivitasController extends Controller
         Setoran::with('santri')->where('created_at', '>=', now()->subDay())->orderByDesc('created_at')->take($limit)->get()
             ->each(function ($s) use (&$activities) {
                 if (!$s->santri) return;
-                $jenisLabel = $this->jenisSetoran[$s->jenis] ?? ucfirst($s->jenis);
-                $surahText  = $s->surah ? " — {$s->surah}" : '';
+                $jenisLabel = e($this->jenisSetoran[$s->jenis] ?? ucfirst($s->jenis));
+                $surahText  = $s->surah ? ' — ' . e($s->surah) : '';
                 $activities->push([
                     'dot'       => 'bg-primary',
                     'icon'      => 'menu_book',
@@ -55,7 +55,7 @@ class AktivitasController extends Controller
         Perizinan::with('santri')->where('created_at', '>=', now()->subDay())->orderByDesc('created_at')->take($limit)->get()
             ->each(function ($p) use (&$activities) {
                 if (!$p->santri) return;
-                $jenisLabel = $this->jenisPerizinan[$p->jenis] ?? ucfirst($p->jenis);
+                $jenisLabel = e($this->jenisPerizinan[$p->jenis] ?? ucfirst($p->jenis));
                 $activities->push([
                     'dot'       => 'bg-orange-500',
                     'icon'      => 'directions_run',
@@ -101,7 +101,7 @@ class AktivitasController extends Controller
                 $activities->push([
                     'dot'       => 'bg-cyan-500',
                     'icon'      => 'campaign',
-                    'html'      => 'Pengumuman baru: <strong>' . e($p->judul) . '</strong> ditambahkan oleh ' . ($p->pembuat->name ?? 'Admin'),
+                    'html'      => 'Pengumuman baru: <strong>' . e($p->judul) . '</strong> ditambahkan oleh ' . e($p->pembuat->name ?? 'Admin'),
                     'timestamp' => $p->created_at ? $p->created_at->locale('id') : Carbon::now()->locale('id'),
                     'tag'       => 'Pengumuman',
                     'tagColor'  => 'bg-cyan-500/10 text-cyan-500 border-cyan-500/20',

@@ -5,91 +5,121 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Santri;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class ReportController extends Controller
 {
-    public function index()
+    /**
+     * Resolve rentang tanggal dan label berdasarkan pilihan periode (minggu, bulan, semester).
+     */
+    private function resolvePeriod(string $periode): array
     {
-        $santris = Santri::with(['kehadiran', 'setoran'])->where('status', 'aktif')->get();
+        $now = Carbon::now();
+        $endDate = $now->copy()->endOfDay();
+
+        switch ($periode) {
+            case 'minggu':
+                $startDate = $now->copy()->startOfWeek()->startOfDay();
+                $title = 'Laporan Mingguan';
+                $slug = 'Mingguan';
+                break;
+
+            case 'bulan':
+                $startDate = $now->copy()->startOfMonth()->startOfDay();
+                $title = 'Laporan Bulanan';
+                $slug = 'Bulanan';
+                break;
+
+            case 'semester':
+            default:
+                // Semester Ganjil: Juli - Desember, Semester Genap: Januari - Juni
+                if ($now->month >= 7) {
+                    $startDate = Carbon::create($now->year, 7, 1)->startOfDay();
+                    $title = 'Laporan Semester Ganjil';
+                } else {
+                    $startDate = Carbon::create($now->year, 1, 1)->startOfDay();
+                    $title = 'Laporan Semester Genap';
+                }
+                $slug = 'Semester';
+                break;
+        }
+
+        $label = $startDate->locale('id')->isoFormat('D MMMM YYYY') . ' s/d ' . $endDate->locale('id')->isoFormat('D MMMM YYYY');
+
+        return [
+            'start' => $startDate->format('Y-m-d'),
+            'end'   => $endDate->format('Y-m-d'),
+            'title' => $title,
+            'label' => $label,
+            'slug'  => $slug,
+        ];
+    }
+
+    public function index(string $periode = 'semester')
+    {
+        $periodInfo = $this->resolvePeriod($periode);
+        $startStr = $periodInfo['start'];
+        $endStr = $periodInfo['end'];
+
+        $santris = Santri::with([
+                'kehadirans' => fn ($q) => $q->whereBetween('tanggal', [$startStr, $endStr]),
+                'setoran' => fn ($q) => $q->whereBetween('tanggal', [$startStr, $endStr]),
+                'halaqoh',
+                'hafalan',
+            ])
+            ->where('status', 'aktif')
+            ->orderBy('nama')
+            ->get();
 
         $data = [];
         foreach ($santris as $santri) {
-            $hadir = $santri->kehadiran->where('status', 'hadir')->count();
-            $sakit = $santri->kehadiran->where('status', 'sakit')->count();
-            $izin = $santri->kehadiran->where('status', 'izin')->count();
-            $alpha = $santri->kehadiran->where('status', 'alpha')->count();
+            $hadir = $santri->kehadirans->where('status', 'hadir')->count();
+            $sakit = $santri->kehadirans->where('status', 'sakit')->count();
+            $izin  = $santri->kehadirans->where('status', 'izin')->count();
+            $alpha = $santri->kehadirans->where('status', 'alpha')->count();
+            $totalPresensi = $hadir + $sakit + $izin + $alpha;
 
             $hafalanBaru = $santri->setoran->where('jenis', 'hafalan_baru')->count();
-            $murojaah = $santri->setoran->whereIn('jenis', ['murajaah', 'tasmi'])->count();
+            $murojaah    = $santri->setoran->whereIn('jenis', ['murajaah', 'tasmi'])->count();
             $totalSetoran = $hafalanBaru + $murojaah;
 
             $data[] = [
-                'nama' => $santri->nama,
-                'nis' => $santri->nis,
-                'hadir' => $hadir,
-                'sakit' => $sakit,
-                'izin' => $izin,
-                'alpha' => $alpha,
-                'hafalan_baru' => $hafalanBaru,
-                'murojaah' => $murojaah,
-                'total_setoran' => $totalSetoran,
+                'nama'             => $santri->nama,
+                'nis'              => $santri->nis,
+                'halaqoh'          => $santri->halaqoh->nama ?? '-',
+                'juz_selesai'      => $santri->hafalan->juz_selesai ?? 0,
+                'hadir'            => $hadir,
+                'sakit'            => $sakit,
+                'izin'             => $izin,
+                'alpha'            => $alpha,
+                'persen_kehadiran' => $totalPresensi > 0 ? round(($hadir / $totalPresensi) * 100, 1) : 100,
+                'hafalan_baru'     => $hafalanBaru,
+                'murojaah'         => $murojaah,
+                'total_setoran'    => $totalSetoran,
             ];
         }
 
-        return $data;
+        return [
+            'rows'       => $data,
+            'periodInfo' => $periodInfo,
+        ];
     }
 
-    public function downloadMd()
+    public function downloadPdf(Request $request)
     {
-        $data = $this->index();
-        $md = "# Laporan Rekapitulasi Santri\n\n";
-        $md .= "| NIS | Nama Santri | Hadir | Sakit | Izin | Alpha | Hafalan Baru (Halaman/Kali) | Murojaah (Halaman/Kali) | Total Setoran |\n";
-        $md .= "|---|---|---|---|---|---|---|---|---|\n";
-        
-        foreach ($data as $row) {
-            $md .= "| {$row['nis']} | {$row['nama']} | {$row['hadir']} | {$row['sakit']} | {$row['izin']} | {$row['alpha']} | {$row['hafalan_baru']} | {$row['murojaah']} | {$row['total_setoran']} |\n";
+        $periode = $request->query('periode', 'semester');
+        if (!in_array($periode, ['minggu', 'bulan', 'semester'], true)) {
+            $periode = 'semester';
         }
 
-        return response($md)
-            ->header('Content-Type', 'text/markdown')
-            ->header('Content-Disposition', 'attachment; filename="readmi.md"');
-    }
+        $result = $this->index($periode);
+        $data = $result['rows'];
+        $periodInfo = $result['periodInfo'];
 
-    public function downloadPdf()
-    {
-        $data = $this->index();
-        
-        $html = '<h1 style="text-align:center;">Laporan Rekapitulasi Santri</h1>';
-        $html .= '<table border="1" cellpadding="5" cellspacing="0" style="width:100%; border-collapse:collapse; font-family:sans-serif; font-size:12px;">';
-        $html .= '<tr style="background-color:#f2f2f2;">
-            <th>NIS</th>
-            <th>Nama Santri</th>
-            <th>Hadir</th>
-            <th>Sakit</th>
-            <th>Izin</th>
-            <th>Alpha</th>
-            <th>Hafalan Baru</th>
-            <th>Murojaah</th>
-            <th>Total Setoran</th>
-        </tr>';
+        $pdf = Pdf::loadView('admin.reports.santri_pdf', compact('data', 'periodInfo'))
+            ->setPaper('a4', 'landscape');
 
-        foreach ($data as $row) {
-            $html .= "<tr>
-                <td>{$row['nis']}</td>
-                <td>{$row['nama']}</td>
-                <td style='text-align:center;'>{$row['hadir']}</td>
-                <td style='text-align:center;'>{$row['sakit']}</td>
-                <td style='text-align:center;'>{$row['izin']}</td>
-                <td style='text-align:center;'>{$row['alpha']}</td>
-                <td style='text-align:center;'>{$row['hafalan_baru']}</td>
-                <td style='text-align:center;'>{$row['murojaah']}</td>
-                <td style='text-align:center;'>{$row['total_setoran']}</td>
-            </tr>";
-        }
-        $html .= '</table>';
-
-        $pdf = Pdf::loadHTML($html)->setPaper('a4', 'landscape');
-        return $pdf->download('laporan_santri.pdf');
+        return $pdf->download('Laporan_Rekapitulasi_Santri_' . $periodInfo['slug'] . '_' . date('Ymd_His') . '.pdf');
     }
 }

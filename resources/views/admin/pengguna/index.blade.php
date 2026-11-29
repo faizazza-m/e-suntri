@@ -50,7 +50,7 @@
                                 <button onclick="editSantri({{ $santri->id }}, '{{ addslashes($santri->nama) }}', '{{ $santri->nis }}', '{{ $santri->jenis_kelamin }}', '{{ $santri->kelas_id }}', '{{ $santri->tahun_masuk }}')" class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center text-primary transition-colors" title="Edit Santri">
                                     <span class="material-symbols-outlined text-sm">edit</span>
                                 </button>
-                                <form action="{{ route('santri.destroy', $santri->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus santri ini secara permanen?');">
+                                <form action="{{ route('admin.santri.destroy', $santri->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus santri ini secara permanen?');">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="w-8 h-8 rounded-full hover:bg-error/10 flex items-center justify-center text-error transition-colors" title="Hapus Santri">
@@ -121,7 +121,7 @@
                                     <span class="material-symbols-outlined text-sm">edit</span>
                                 </button>
                                 @if($user->id !== auth()->id())
-                                <form action="{{ route('users.destroy', $user->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus pengguna ini secara permanen?');">
+                                <form action="{{ route('admin.users.destroy', $user->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus pengguna ini secara permanen?');">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="w-8 h-8 rounded-full hover:bg-error/10 flex items-center justify-center text-error transition-colors" title="Hapus Staff">
@@ -157,7 +157,7 @@
                 <span class="material-symbols-outlined">close</span>
             </button>
         </div>
-        <form method="POST" action="{{ route('santri.store') }}" class="p-8 space-y-5">
+        <form method="POST" action="{{ route('admin.santri.store') }}" class="p-8 space-y-5">
             @csrf
             <div>
                 <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Nama Lengkap</label>
@@ -267,7 +267,7 @@
                 <span class="material-symbols-outlined">close</span>
             </button>
         </div>
-        <form method="POST" action="{{ route('users.store') }}" class="p-8 space-y-5">
+        <form method="POST" action="{{ route('admin.users.store') }}" class="p-8 space-y-5">
             @csrf
             <div>
                 <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Nama Lengkap</label>

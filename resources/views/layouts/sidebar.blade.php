@@ -16,19 +16,19 @@
     <nav class="flex-1 space-y-0.5 px-2">
         @php
             $navItems = [
-                ['route' => 'dashboard',      'icon' => 'dashboard',            'label' => 'Dashboard'],
-                ['route' => 'pengguna',       'icon' => 'manage_accounts',      'label' => 'Data Pengguna'],
-                ['route' => 'akademik',       'icon' => 'school',               'label' => 'Akademik'],
-                ['route' => 'kehadiran',      'icon' => 'how_to_reg',           'label' => 'Kehadiran Santri'],
-                ['route' => 'tahfizh',        'icon' => 'menu_book',            'label' => 'Tahfizh Center'],
-                ['route' => 'keuangan',       'icon' => 'payments',             'label' => 'Keuangan'],
-                ['route' => 'perizinan',      'icon' => 'assignment_turned_in', 'label' => 'Perizinan'],
-                ['route' => 'kesehatan',      'icon' => 'medical_services',     'label' => 'Kesehatan'],
-                ['route' => 'pengumuman',     'icon' => 'campaign',             'label' => 'Pengumuman'],
-                ['route' => 'chat',           'icon' => 'chat',                 'label' => 'Pusat Pesan'],
+                ['route' => 'admin.dashboard',      'icon' => 'dashboard',            'label' => 'Dashboard'],
+                ['route' => 'admin.pengguna',       'icon' => 'manage_accounts',      'label' => 'Data Pengguna'],
+                ['route' => 'admin.akademik',       'icon' => 'school',               'label' => 'Akademik'],
+                ['route' => 'admin.kehadiran',      'icon' => 'how_to_reg',           'label' => 'Kehadiran Santri'],
+                ['route' => 'admin.tahfizh',        'icon' => 'menu_book',            'label' => 'Tahfizh Center'],
+                ['route' => 'admin.keuangan',       'icon' => 'payments',             'label' => 'Keuangan'],
+                ['route' => 'admin.perizinan',      'icon' => 'assignment_turned_in', 'label' => 'Perizinan'],
+                ['route' => 'admin.kesehatan',      'icon' => 'medical_services',     'label' => 'Kesehatan'],
+                ['route' => 'admin.pengumuman',     'icon' => 'campaign',             'label' => 'Pengumuman'],
+                ['route' => 'admin.chat',           'icon' => 'chat',                 'label' => 'Pusat Pesan'],
                 ['route' => 'admin.ppdb.index', 'icon' => 'person_add', 'label' => 'PPDB'],
-                ['route' => 'laporan-guru',   'icon' => 'assignment',           'label' => 'Jurnal Guru'],
-                ['route' => 'spk',            'icon' => 'emoji_events',         'label' => 'SPK Santri Teladan'],
+                ['route' => 'admin.laporan-guru',   'icon' => 'assignment',           'label' => 'Jurnal Guru'],
+                ['route' => 'admin.spk',            'icon' => 'emoji_events',         'label' => 'SPK Santri Teladan'],
             ];
         @endphp
 

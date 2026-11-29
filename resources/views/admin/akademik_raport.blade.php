@@ -196,7 +196,7 @@
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 fade-in-up print-hide">
         <div>
             <div class="flex items-center gap-2 text-on-surface-variant mb-1">
-                <a href="{{ route('akademik') }}" class="hover:text-primary transition-colors text-xs font-bold uppercase tracking-wider">Akademik</a>
+                <a href="{{ route('admin.akademik') }}" class="hover:text-primary transition-colors text-xs font-bold uppercase tracking-wider">Akademik</a>
                 <span class="material-symbols-outlined text-xs">chevron_right</span>
                 <span class="text-xs font-bold uppercase tracking-wider text-secondary">Raport</span>
             </div>
@@ -214,7 +214,7 @@
 
     {{-- Filter Form (Hidden in Print) --}}
     <div class="glassmorphism p-6 rounded-2xl border border-white/20 print-hide fade-in-up delay-1">
-        <form method="GET" action="{{ route('akademik.raport') }}" class="flex flex-col md:flex-row gap-4 items-end">
+        <form method="GET" action="{{ route('admin.akademik.raport') }}" class="flex flex-col md:flex-row gap-4 items-end">
             <div class="flex-grow">
                 <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Pilih Santri</label>
                 <select name="santri_id" required class="w-full h-12 px-4 bg-surface-container border border-outline-variant rounded-xl text-sm focus:ring-2 focus:ring-secondary outline-none">
