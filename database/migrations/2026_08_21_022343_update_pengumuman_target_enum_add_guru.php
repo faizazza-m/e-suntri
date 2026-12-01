@@ -15,7 +15,7 @@ return new class extends Migration
         if (DB::getDriverName() === 'pgsql') {
             DB::statement("ALTER TABLE pengumuman DROP CONSTRAINT IF EXISTS pengumuman_target_check");
             DB::statement("ALTER TABLE pengumuman ADD CONSTRAINT pengumuman_target_check CHECK (target::text = ANY (ARRAY['semua'::character varying, 'wali'::character varying, 'santri'::character varying, 'musyrif'::character varying, 'guru'::character varying]::text[]))");
-        } else {
+        } elseif (DB::getDriverName() === 'mysql') {
             DB::statement("ALTER TABLE pengumuman MODIFY target ENUM('semua', 'wali', 'santri', 'musyrif', 'guru') DEFAULT 'semua'");
         }
     }
@@ -30,7 +30,7 @@ return new class extends Migration
             // Revert back to original options
             // Note: This could fail if there are existing rows with 'guru'
             DB::statement("ALTER TABLE pengumuman ADD CONSTRAINT pengumuman_target_check CHECK (target::text = ANY (ARRAY['semua'::character varying, 'wali'::character varying, 'santri'::character varying, 'musyrif'::character varying]::text[]))");
-        } else {
+        } elseif (DB::getDriverName() === 'mysql') {
             DB::statement("ALTER TABLE pengumuman MODIFY target ENUM('semua', 'wali', 'santri', 'musyrif') DEFAULT 'semua'");
         }
     }

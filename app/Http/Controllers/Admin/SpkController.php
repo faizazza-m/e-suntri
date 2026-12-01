@@ -11,9 +11,8 @@ use App\Models\Santri;
 
 class SpkController extends Controller
 {
-    public function index()
+    private function ensureDefaultKriterias(): void
     {
-        // 1. Pastikan Kriteria bawaan C1 s/d C7 tersedia (kriteria tambahan tidak disentuh)
         $defaults = [
             ['kode' => 'C1', 'nama' => 'Hafalan Baru (Ziyadah)', 'bobot' => 20, 'sifat' => 'benefit'],
             ['kode' => 'C2', 'nama' => 'Pengulangan (Muroja\'ah)', 'bobot' => 15, 'sifat' => 'benefit'],
@@ -23,9 +22,26 @@ class SpkController extends Controller
             ['kode' => 'C6', 'nama' => 'Kehadiran / Absensi Santri', 'bobot' => 15, 'sifat' => 'benefit'],
             ['kode' => 'C7', 'nama' => 'Pelanggaran Kedisiplinan', 'bobot' => 10, 'sifat' => 'cost'],
         ];
+
         foreach ($defaults as $d) {
             SpkKriteria::firstOrCreate(['kode' => $d['kode']], $d);
         }
+    }
+
+    private function normalizeCost(float $value, float $min): float
+    {
+        if ($value == 0) {
+            return 1.0;
+        }
+
+        $effectiveMin = $min > 0 ? $min : 1;
+
+        return $effectiveMin / ($value + ($min == 0 ? 1 : 0));
+    }
+
+    public function index()
+    {
+        $this->ensureDefaultKriterias();
 
         $kriterias = SpkKriteria::orderBy('id')->get();
 
@@ -135,68 +151,43 @@ class SpkController extends Controller
         }
 
         // Penanganan anti-division by zero untuk Benefit
-        if ($maxC1 == 0) $maxC1 = 1;
-        if ($maxC2 == 0) $maxC2 = 1;
-        if ($maxC3 == 0) $maxC3 = 1;
-        if ($maxC4 == 0) $maxC4 = 1;
-        if ($maxC5 == 0) $maxC5 = 1;
-        if ($maxC6 == 0) $maxC6 = 1;
+        $maxBenefits = [
+            'c1' => $maxC1 ?: 1,
+            'c2' => $maxC2 ?: 1,
+            'c3' => $maxC3 ?: 1,
+            'c4' => $maxC4 ?: 1,
+            'c5' => $maxC5 ?: 1,
+            'c6' => $maxC6 ?: 1,
+        ];
 
         // 4. Normalisasi Matriks (R) & Perhitungan Nilai Preferensi SAW (V)
         $rankings = [];
-        // Bobot dinormalisasi terhadap total agar skor tetap adil walau total belum 100%
         $sumBobot = (float) $kriterias->sum('bobot');
         $sumBobot = $sumBobot > 0 ? $sumBobot : 100;
-        $w1 = ($kriterias->firstWhere('kode', 'C1')->bobot ?? 20) / $sumBobot;
-        $w2 = ($kriterias->firstWhere('kode', 'C2')->bobot ?? 15) / $sumBobot;
-        $w3 = ($kriterias->firstWhere('kode', 'C3')->bobot ?? 15) / $sumBobot;
-        $w4 = ($kriterias->firstWhere('kode', 'C4')->bobot ?? 15) / $sumBobot;
-        $w5 = ($kriterias->firstWhere('kode', 'C5')->bobot ?? 10) / $sumBobot;
-        $w6 = ($kriterias->firstWhere('kode', 'C6')->bobot ?? 15) / $sumBobot;
-        $w7 = ($kriterias->firstWhere('kode', 'C7')->bobot ?? 10) / $sumBobot;
 
-        foreach($penilaians as $id => $p) {
-            // Normalisasi Benefit
-            $norm_c1 = $p['c1'] / $maxC1;
-            $norm_c2 = $p['c2'] / $maxC2;
-            $norm_c3 = $p['c3'] / $maxC3;
-            $norm_c4 = $p['c4'] / $maxC4;
-            $norm_c5 = $p['c5'] / $maxC5;
-            $norm_c6 = $p['c6'] / $maxC6;
+        $defaultWeights = ['C1' => 20, 'C2' => 15, 'C3' => 15, 'C4' => 15, 'C5' => 10, 'C6' => 15, 'C7' => 10];
+        $weights = [];
+        foreach ($defaultWeights as $kode => $fallback) {
+            $weights[$kode] = ($kriterias->firstWhere('kode', $kode)->bobot ?? $fallback) / $sumBobot;
+        }
 
-            // Normalisasi Cost (C7): Jika pelanggaran 0, nilai normalisasi 1.0 (sempurna)
-            if ($p['c7'] == 0) {
-                $norm_c7 = 1.0;
-            } else {
-                $effectiveMin = ($minC7 > 0) ? $minC7 : 1;
-                $norm_c7 = $effectiveMin / ($p['c7'] + ($minC7 == 0 ? 1 : 0));
+        foreach ($penilaians as $id => $p) {
+            $total_skor = 0.0;
+            foreach ($maxBenefits as $key => $maxVal) {
+                $total_skor += ($p[$key] / $maxVal) * $weights[strtoupper($key)];
             }
+            $total_skor += $this->normalizeCost((float) $p['c7'], (float) $minC7) * $weights['C7'];
 
-            // Preferensi Akhir V
-            $total_skor = ($norm_c1 * $w1) + 
-                          ($norm_c2 * $w2) + 
-                          ($norm_c3 * $w3) + 
-                          ($norm_c4 * $w4) + 
-                          ($norm_c5 * $w5) + 
-                          ($norm_c6 * $w6) + 
-                          ($norm_c7 * $w7);
-
-            // Kriteria tambahan
             foreach ($customKriterias as $ck) {
-                $x = $p['custom'][$ck->id] ?? 0;
+                $x = (float) ($p['custom'][$ck->id] ?? 0);
                 if ($ck->sifat === 'cost') {
-                    $min = $minCustom[$ck->id] === PHP_INT_MAX ? 0 : $minCustom[$ck->id];
-                    if ($x == 0) {
-                        $norm = 1.0;
-                    } else {
-                        $effMin = $min > 0 ? $min : 1;
-                        $norm = $effMin / ($x + ($min == 0 ? 1 : 0));
-                    }
+                    $min = $minCustom[$ck->id] === PHP_INT_MAX ? 0.0 : (float) $minCustom[$ck->id];
+                    $norm = $this->normalizeCost($x, $min);
                 } else {
                     $max = $maxCustom[$ck->id] > 0 ? $maxCustom[$ck->id] : 1;
                     $norm = $x / $max;
                 }
-                $total_skor += $norm * (($ck->bobot) / $sumBobot);
+                $total_skor += $norm * ($ck->bobot / $sumBobot);
             }
 
             $rankings[] = [
